@@ -1,0 +1,700 @@
+﻿entity,name,code
+country,"Afghanistan, Islamic Republic of",AFG
+country,Albania,ALB
+country,Algeria,DZA
+country,Angola,AGO
+country,Argentina,ARG
+country,"Armenia, Republic of",ARM
+country,Australia,AUS
+country,Austria,AUT
+country,"Azerbaijan, Republic of",AZE
+country,Bangladesh,BGD
+country,Barbados,BRB
+country,"Belarus, Republic of",BLR
+country,Belgium,BEL
+country,Belize,BLZ
+country,Bhutan,BTN
+country,Bolivia,BOL
+country,Bosnia and Herzegovina,BIH
+country,Botswana,BWA
+country,Brazil,BRA
+country,Brunei Darussalam,BRN
+country,Bulgaria,BGR
+country,Burundi,BDI
+country,Cambodia,KHM
+country,Cameroon,CMR
+country,Canada,CAN
+country,Central African Republic,CAF
+country,Chad,TCD
+country,Chile,CHL
+country,Colombia,COL
+country,"Comoros, Union of the",COM
+country,"Congo, Democratic Republic of the",COD
+country,"Congo, Republic of",COG
+country,Costa Rica,CRI
+country,"Croatia, Republic of",HRV
+country,"Curaçao, Kingdom of the Netherlands",CUW
+country,Cyprus,CYP
+country,Czech Republic,CZE
+country,Denmark,DNK
+country,Djibouti,DJI
+country,Dominican Republic,DOM
+country,Ecuador,ECU
+country,El Salvador,SLV
+country,"Equatorial Guinea, Republic of",GNQ
+country,"Estonia, Republic of",EST
+country,"Eswatini, Kingdom of",SWZ
+country,"Ethiopia, The Federal Democratic Republic of",ETH
+country,"Fiji, Republic of",FJI
+country,Finland,FIN
+country,France,FRA
+country,Gabon,GAB
+country,"Gambia, The",GMB
+country,Georgia,GEO
+country,Germany,DEU
+country,Ghana,GHA
+country,Greece,GRC
+country,Guatemala,GTM
+country,Guinea,GIN
+country,Honduras,HND
+country,Hungary,HUN
+country,Iceland,ISL
+country,India,IND
+country,Indonesia,IDN
+country,Iraq,IRQ
+country,Ireland,IRL
+country,Israel,ISR
+country,Italy,ITA
+country,Jordan,JOR
+country,"Kazakhstan, Republic of",KAZ
+country,Kenya,KEN
+country,"Korea, Republic of",KOR
+country,"Kosovo, Republic of",KOS
+country,Kyrgyz Republic,KGZ
+country,"Latvia, Republic of",LVA
+country,Lebanon,LBN
+country,"Lesotho, Kingdom of",LSO
+country,"Liechtenstein, Principality of",LIE
+country,"Lithuania, Republic of",LTU
+country,Luxembourg,LUX
+country,"Macao Special Administrative Region, People's Republic of China",MAC
+country,"Madagascar, Republic of",MDG
+country,Malawi,MWI
+country,Malaysia,MYS
+country,Maldives,MDV
+country,Malta,MLT
+country,"Marshall Islands, Republic of the",MHL
+country,Mauritius,MUS
+country,Mexico,MEX
+country,"Micronesia, Federated States of",FSM
+country,"Moldova, Republic of",MDA
+country,Mongolia,MNG
+country,Montenegro,MNE
+country,Morocco,MAR
+country,"Mozambique, Republic of",MOZ
+country,Namibia,NAM
+country,Nepal,NPL
+country,"Netherlands, The",NLD
+country,Nicaragua,NIC
+country,Nigeria,NGA
+country,"North Macedonia, Republic of",MKD
+country,Norway,NOR
+country,Pakistan,PAK
+country,Panama,PAN
+country,Papua New Guinea,PNG
+country,Paraguay,PRY
+country,Peru,PER
+country,Philippines,PHL
+country,"Poland, Republic of",POL
+country,Portugal,PRT
+country,Romania,ROU
+country,Russian Federation,RUS
+country,Rwanda,RWA
+country,Samoa,WSM
+country,"San Marino, Republic of",SMR
+country,Saudi Arabia,SAU
+country,Seychelles,SYC
+country,Singapore,SGP
+country,"Sint Maarten, Kingdom of the Netherlands",SXM
+country,Slovak Republic,SVK
+country,"Slovenia, Republic of",SVN
+country,Solomon Islands,SLB
+country,Somalia,SOM
+country,South Africa,ZAF
+country,Spain,ESP
+country,Sri Lanka,LKA
+country,Sweden,SWE
+country,Switzerland,CHE
+country,"São Tomé and Príncipe, Democratic Republic of",STP
+country,"Tajikistan, Republic of",TJK
+country,"Tanzania, United Republic of",TZA
+country,Thailand,THA
+country,"Timor-Leste, Democratic Republic of",TLS
+country,Tonga,TON
+country,Trinidad and Tobago,TTO
+country,"Türkiye, Republic of",TUR
+country,Uganda,UGA
+country,Ukraine,UKR
+country,United Arab Emirates,ARE
+country,United Kingdom,GBR
+country,United States,USA
+country,Uruguay,URY
+country,"Uzbekistan, Republic of",UZB
+country,Vanuatu,VUT
+country,Vietnam,VNM
+country,West Bank and Gaza,WBG
+country,Zambia,ZMB
+indicator,"Additional Tier 1 (AT1) capital less corresponding supervisory deductions, Domestic currency",AT1CLCSD_XDC
+indicator,"Additional Tier 1 (AT1) capital less corresponding supervisory deductions, Euro",AT1CLCSD_EUR
+indicator,"Additional Tier 1 (AT1) capital less corresponding supervisory deductions, US dollar",AT1CLCSD_USD
+indicator,"Annualized net income after taxes, Domestic currency",ANIAT_XDC
+indicator,"Annualized net income after taxes, Euro",ANIAT_EUR
+indicator,"Annualized net income after taxes, US dollar",ANIAT_USD
+indicator,"Annualized net income before taxes, Domestic currency",ANIBT_XDC
+indicator,"Annualized net income before taxes, Euro",ANIBT_EUR
+indicator,"Annualized net income before taxes, US dollar",ANIBT_USD
+indicator,"Available amount of stable funding, Domestic currency",AASF_XDC
+indicator,"Available amount of stable funding, Euro",AASF_EUR
+indicator,"Available amount of stable funding, US dollar",AASF_USD
+indicator,"Average capital and reserves, Domestic currency",ACR_XDC
+indicator,"Average capital and reserves, Euro",ACR_EUR
+indicator,"Average capital and reserves, US dollar",ACR_USD
+indicator,"Average total assets, Domestic currency",ATA_XDC
+indicator,"Average total assets, Euro",ATA_EUR
+indicator,"Average total assets, US dollar",ATA_USD
+indicator,"Basel III total exposure measure, Domestic currency",B3TXM_XDC
+indicator,"Basel III total exposure measure, Euro",B3TXM_EUR
+indicator,"Basel III total exposure measure, US dollar",B3TXM_USD
+indicator,"Capital and reserves, Domestic currency",KR_XDC
+indicator,"Capital and reserves, Euro",KR_EUR
+indicator,"Capital and reserves, US dollar",KR_USD
+indicator,"Claims incurred net of reinsurance, Domestic currency",CINR_XDC
+indicator,"Claims incurred net of reinsurance, Euro",CINR_EUR
+indicator,"Claims incurred net of reinsurance, US dollar",CINR_USD
+indicator,"Claims incurred, net of reinsurance: Changes in reserves for claims outstanding, Domestic currency",FSI37_XDC
+indicator,"Claims incurred, net of reinsurance: Changes in reserves for claims outstanding, Euro",FSI37_EUR
+indicator,"Claims incurred, net of reinsurance: Changes in reserves for claims outstanding, US dollar",FSI37_USD
+indicator,"Claims incurred, net of reinsurance: Gross claim payments, Domestic currency",FSI38_XDC
+indicator,"Claims incurred, net of reinsurance: Gross claim payments, Euro",FSI38_EUR
+indicator,"Claims incurred, net of reinsurance: Gross claim payments, US dollar",FSI38_USD
+indicator,"Claims incurred, net of reinsurance: Reinsurers' share of gross claim payments, Domestic currency",FSI39_XDC
+indicator,"Claims incurred, net of reinsurance: Reinsurers' share of gross claim payments, Euro",FSI39_EUR
+indicator,"Claims incurred, net of reinsurance: Reinsurers' share of gross claim payments, US dollar",FSI39_USD
+indicator,"Claims incurred, net of reinsurance: Transfer of premium reserves to other companies, Domestic currency",FSI40_XDC
+indicator,"Claims incurred, net of reinsurance: Transfer of premium reserves to other companies, Euro",FSI40_EUR
+indicator,"Claims incurred, net of reinsurance: Transfer of premium reserves to other companies, US dollar",FSI40_USD
+indicator,"Commercial real estate loans, Domestic currency",CREL_XDC
+indicator,"Commercial real estate loans, Euro",CREL_EUR
+indicator,"Commercial real estate loans, US dollar",CREL_USD
+indicator,"Common equity Tier 1 capital less corresponding supervisory deductions, Domestic currency",FSI46_XDC
+indicator,"Common equity Tier 1 capital less corresponding supervisory deductions, Euro",FSI46_EUR
+indicator,"Common equity Tier 1 capital less corresponding supervisory deductions, US dollar",FSI46_USD
+indicator,"Contributions receivable, Assets, Domestic currency",FSI493_A_XDC
+indicator,"Contributions receivable, Assets, Euro",FSI493_A_EUR
+indicator,"Corporate income taxes, Domestic currency",FSI49_XDC
+indicator,"Corporate income taxes, Euro",FSI49_EUR
+indicator,"Corporate income taxes, US dollar",FSI49_USD
+indicator,"Cost of sales, Domestic currency",FSI50_XDC
+indicator,"Cost of sales, Euro",FSI50_EUR
+indicator,"Cost of sales, US dollar",FSI50_USD
+indicator,"Credit to the private sector, Domestic currency",CTPS_XDC
+indicator,"Credit to the private sector, Euro",CTPS_EUR
+indicator,"Credit to the private sector, US dollar",CTPS_USD
+indicator,"Currency and deposits, Assets, Domestic currency",F2_A_XDC
+indicator,"Currency and deposits, Assets, Euro",F2_A_EUR
+indicator,"Currency and deposits, Assets, US dollar",F2_A_USD
+indicator,"Currency and deposits, Liabilities, Domestic currency",F2_L_XDC
+indicator,"Currency and deposits, Liabilities, Euro",F2_L_EUR
+indicator,"Currency and deposits, Liabilities, US dollar",F2_L_USD
+indicator,"Current transfers, Domestic currency",CT_XDC
+indicator,"Current transfers, Euro",CT_EUR
+indicator,"Current transfers, US dollar",CT_USD
+indicator,"Customer deposits, Liabilities, Domestic currency",F2MC_L_XDC
+indicator,"Customer deposits, Liabilities, Euro",F2MC_L_EUR
+indicator,"Customer deposits, Liabilities, US dollar",F2MC_L_USD
+indicator,"Debt collateralized by real estate, Domestic currency",DEBTCRE_XDC
+indicator,"Debt collateralized by real estate, Euro",DEBTCRE_EUR
+indicator,"Debt securities, Assets, Domestic currency",F3_A_XDC
+indicator,"Debt securities, Assets, Euro",F3_A_EUR
+indicator,"Debt securities, Assets, US dollar",F3_A_USD
+indicator,"Debt securities, Liabilities, Domestic currency",F3_L_XDC
+indicator,"Debt securities, Liabilities, Euro",F3_L_EUR
+indicator,"Debt securities, Liabilities, US dollar",F3_L_USD
+indicator,"Debt, Liabilities, Domestic currency",DEBT_L_XDC
+indicator,"Debt, Liabilities, Euro",DEBT_L_EUR
+indicator,"Debt, Liabilities, US dollar",DEBT_L_USD
+indicator,"Debt-service payments (interest and principal), Domestic currency",DSIP_XDC
+indicator,"Debt-service payments (interest and principal), Euro",DSIP_EUR
+indicator,"Debt-service payments (interest and principal), US dollar",DSIP_USD
+indicator,"Dividends payable, Domestic currency",D4P_XDC
+indicator,"Dividends payable, Euro",D4P_EUR
+indicator,"Dividends payable, US dollar",D4P_USD
+indicator,"Earnings before interest and tax, Domestic currency",EBIT_XDC
+indicator,"Earnings before interest and tax, Euro",EBIT_EUR
+indicator,"Earnings before interest and tax, US dollar",EBIT_USD
+indicator,"Equity and investment fund shares, Assets, Domestic currency",F5_A_XDC
+indicator,"Equity and investment fund shares, Assets, Euro",F5_A_EUR
+indicator,"Equity and investment fund shares, Assets, US dollar",F5_A_USD
+indicator,"Estimated pension payments in the next 12 months, Domestic currency",EPPN12_XDC
+indicator,"Estimated pension payments in the next 12 months, Euro",EPPN12_EUR
+indicator,"Financial assets, Assets, Domestic currency",FA_A_XDC
+indicator,"Financial assets, Assets, Euro",FA_A_EUR
+indicator,"Financial assets, Assets, US dollar",FA_A_USD
+indicator,"Financial derivatives and employee stock options, Liabilities, Domestic currency",F7_L_XDC
+indicator,"Financial derivatives and employee stock options, Liabilities, Euro",F7_L_EUR
+indicator,"Financial derivatives and employee stock options, Liabilities, US dollar",F7_L_USD
+indicator,"Financial derivatives, Assets, Domestic currency",F71_A_XDC
+indicator,"Financial derivatives, Assets, Euro",F71_A_EUR
+indicator,"Financial derivatives, Assets, US dollar",F71_A_USD
+indicator,"Foreign currency liabilities, Domestic currency",FCL_XDC
+indicator,"Foreign currency liabilities, Euro",FCL_EUR
+indicator,"Foreign currency liabilities, US dollar",FCL_USD
+indicator,"Foreign currency loans, Domestic currency",FCF4_XDC
+indicator,"Foreign currency loans, Euro",FCF4_EUR
+indicator,"Foreign currency loans, US dollar",FCF4_USD
+indicator,"Gain/losses due to revaluations of financial assets/liabilities, Domestic currency",RVALFAL_XDC
+indicator,"Gain/losses due to revaluations of financial assets/liabilities, Euro",RVALFAL_EUR
+indicator,"Gain/losses due to revaluations of financial assets/liabilities, US dollar",RVALFAL_USD
+indicator,"General and other provisions, Liabilities, Domestic currency",GOTHP_L_XDC
+indicator,"General and other provisions, Liabilities, Euro",GOTHP_L_EUR
+indicator,"General and other provisions, Liabilities, US dollar",GOTHP_L_USD
+indicator,"General and specific provisions, Liabilities, Domestic currency",GSPCP_L_XDC
+indicator,"General and specific provisions, Liabilities, Euro",GSPCP_L_EUR
+indicator,"General and specific provisions, Liabilities, US dollar",GSPCP_L_USD
+indicator,"Gross disposable income, Domestic currency",GDI_XDC
+indicator,"Gross disposable income, Euro",GDI_EUR
+indicator,"Gross disposable income, US dollar",GDI_USD
+indicator,"Gross disposable income: other, Domestic currency",GDIOTH_XDC
+indicator,"Gross disposable income: other, Euro",GDIOTH_EUR
+indicator,"Gross disposable income: other, US dollar",GDIOTH_USD
+indicator,"Gross domestic product (GDP), Current prices, Domestic currency",B1GQ_V_XDC
+indicator,"Gross domestic product (GDP), Current prices, Euro",B1GQ_V_EUR
+indicator,"Gross domestic product (GDP), Current prices, US dollar",B1GQ_V_USD
+indicator,"Gross income, Domestic currency",GINC_XDC
+indicator,"Gross income, Euro",GINC_EUR
+indicator,"Gross income, US dollar",GINC_USD
+indicator,"Gross loans, Assets, Domestic currency",GF4_A_XDC
+indicator,"Gross loans, Assets, Euro",GF4_A_EUR
+indicator,"Gross loans, Assets, US dollar",GF4_A_USD
+indicator,"High quality liquid assets, Domestic currency",HQLA_XDC
+indicator,"High quality liquid assets, Euro",HQLA_EUR
+indicator,"High quality liquid assets, US dollar",HQLA_USD
+indicator,"Highest interbank rate, Basis points",HIBANKR_BP
+indicator,"Income tax, Domestic currency",INCTAX_XDC
+indicator,"Income tax, Euro",INCTAX_EUR
+indicator,"Income tax, US dollar",INCTAX_USD
+indicator,"Insurance, pensions, and standardized guarantee schemes, Assets, Domestic currency",F6XL_A_XDC
+indicator,"Insurance, pensions, and standardized guarantee schemes, Assets, Euro",F6XL_A_EUR
+indicator,"Insurance, pensions, and standardized guarantee schemes, Liabilities, Domestic currency",F6XL_L_XDC
+indicator,"Insurance, pensions, and standardized guarantee schemes, Liabilities, Euro",F6XL_L_EUR
+indicator,"Insurance, pensions, and standardized guarantee schemes, Liabilities, US dollar",F6XL_L_USD
+indicator,"Insurance, pensions, and standardized guarantee schemes: Net equity of households in life insurance reserves, Liabilities, Domestic currency",F6XLNEHLIR_L_XDC
+indicator,"Insurance, pensions, and standardized guarantee schemes: Net equity of households in life insurance reserves, Liabilities, Euro",F6XLNEHLIR_L_EUR
+indicator,"Insurance, pensions, and standardized guarantee schemes: Net equity of households in life insurance reserves, Liabilities, US dollar",F6XLNEHLIR_L_USD
+indicator,"Insurance, pensions, and standardized guarantee schemes: Other technical provisions, Liabilities, Domestic currency",F6XLOTR_L_XDC
+indicator,"Insurance, pensions, and standardized guarantee schemes: Other technical provisions, Liabilities, Euro",F6XLOTR_L_EUR
+indicator,"Insurance, pensions, and standardized guarantee schemes: Other technical provisions, Liabilities, US dollar",F6XLOTR_L_USD
+indicator,"Insurance, pensions, and standardized guarantee schemes: Pension fund reserves, Liabilities, Domestic currency",F6XLPFR_L_XDC
+indicator,"Insurance, pensions, and standardized guarantee schemes: Pension fund reserves, Liabilities, Euro",F6XLPFR_L_EUR
+indicator,"Insurance, pensions, and standardized guarantee schemes: Pension fund reserves, Liabilities, US dollar",F6XLPFR_L_USD
+indicator,"Insurance, pensions, and standardized guarantee schemes: Prepayment of insurance premiums and insurance payable, Liabilities, Domestic currency",F6XLPIPIPAY_L_XDC
+indicator,"Insurance, pensions, and standardized guarantee schemes: Prepayment of insurance premiums and insurance payable, Liabilities, Euro",F6XLPIPIPAY_L_EUR
+indicator,"Insurance, pensions, and standardized guarantee schemes: Prepayment of insurance premiums and insurance payable, Liabilities, US dollar",F6XLPIPIPAY_L_USD
+indicator,"Interbank deposits, : Nonresidents, Liabilities, Domestic currency",INBKF2M_Z_NRES_L_XDC
+indicator,"Interbank deposits, : Nonresidents, Liabilities, Euro",INBKF2M_Z_NRES_L_EUR
+indicator,"Interbank deposits, : Nonresidents, Liabilities, US dollar",INBKF2M_Z_NRES_L_USD
+indicator,"Interbank deposits, : Residents, Liabilities, Domestic currency",INBKF2M_Z_RESS_L_XDC
+indicator,"Interbank deposits, : Residents, Liabilities, Euro",INBKF2M_Z_RESS_L_EUR
+indicator,"Interbank deposits, : Residents, Liabilities, US dollar",INBKF2M_Z_RESS_L_USD
+indicator,"Interbank deposits, Liabilities, Domestic currency",INBKF2M_L_XDC
+indicator,"Interbank deposits, Liabilities, Euro",INBKF2M_L_EUR
+indicator,"Interbank deposits, Liabilities, US dollar",INBKF2M_L_USD
+indicator,"Interbank loans to Nonresidents, Assets, Domestic currency",INBKF4_T_NRES_A_XDC
+indicator,"Interbank loans to Nonresidents, Assets, Euro",INBKF4_T_NRES_A_EUR
+indicator,"Interbank loans to Nonresidents, Assets, US dollar",INBKF4_T_NRES_A_USD
+indicator,"Interbank loans to Residents, Assets, Domestic currency",INBKF4_T_RESS_A_XDC
+indicator,"Interbank loans to Residents, Assets, Euro",INBKF4_T_RESS_A_EUR
+indicator,"Interbank loans to Residents, Assets, US dollar",INBKF4_T_RESS_A_USD
+indicator,"Interbank loans, Assets, Domestic currency",INBKF4_A_XDC
+indicator,"Interbank loans, Assets, Euro",INBKF4_A_EUR
+indicator,"Interbank loans, Assets, US dollar",INBKF4_A_USD
+indicator,"Interest and principal income receivable from other nonfinancial corporations, Euro",IPINCRONFC_EUR
+indicator,"Interest expenses, Domestic currency",INTEXP_XDC
+indicator,"Interest expenses, Euro",INTEXP_EUR
+indicator,"Interest expenses, US dollar",INTEXP_USD
+indicator,"Interest income, Domestic currency",INTINC_XDC
+indicator,"Interest income, Euro",INTINC_EUR
+indicator,"Interest income, US dollar",INTINC_USD
+indicator,"Interest income: Gross interest income, Domestic currency",INTINCGII_XDC
+indicator,"Interest income: Gross interest income, Euro",INTINCGII_EUR
+indicator,"Interest income: Gross interest income, US dollar",INTINCGII_USD
+indicator,"Interest income: Provisions for accrued interest on non-performing assets, Domestic currency",INTINCPFAINPA_XDC
+indicator,"Interest income: Provisions for accrued interest on non-performing assets, Euro",INTINCPFAINPA_EUR
+indicator,"Interest income: Provisions for accrued interest on non-performing assets, US dollar",INTINCPFAINPA_USD
+indicator,"Investment expense, Domestic currency",INVEXP_XDC
+indicator,"Investment expense, Euro",INVEXP_EUR
+indicator,"Investment expense: Investment management expenses, Domestic currency",INVEXPIME_XDC
+indicator,"Investment expense: Investment management expenses, Euro",INVEXPIME_EUR
+indicator,"Investment expense: Taxation on investments, Domestic currency",INVEXPTOINV_XDC
+indicator,"Investment expense: Taxation on investments, Euro",INVEXPTOINV_EUR
+indicator,"Investment fund shares issued, Liabilities, Domestic currency",IFSISED_L_XDC
+indicator,"Investment fund shares issued, Liabilities, Euro",IFSISED_L_EUR
+indicator,"Investment fund shares issued, Liabilities, US dollar",IFSISED_L_USD
+indicator,"Investment income (net), Domestic currency",INVINCN_XDC
+indicator,"Investment income (net), Euro",INVINCN_EUR
+indicator,"Investment income (net), US dollar",INVINCN_USD
+indicator,"Investment income (net): From financial investments, Domestic currency",INVINCNFINV_XDC
+indicator,"Investment income (net): From financial investments, Euro",INVINCNFINV_EUR
+indicator,"Investment income (net): From financial investments, US dollar",INVINCNFINV_USD
+indicator,"Investment income (net): From other investments, Domestic currency",INVINCNFOINV_XDC
+indicator,"Investment income (net): From other investments, Euro",INVINCNFOINV_EUR
+indicator,"Investment income (net): From other investments, US dollar",INVINCNFOINV_USD
+indicator,"Investment income (net): Interest cost, Domestic currency",INVINCNIC_XDC
+indicator,"Investment income (net): Interest cost, Euro",INVINCNIC_EUR
+indicator,"Investment income (net): Interest cost, US dollar",INVINCNIC_USD
+indicator,"Investment income, Domestic currency",INVINC_XDC
+indicator,"Investment income, Euro",INVINC_EUR
+indicator,"Investment income: Interest income, Domestic currency",INVINCIINC_XDC
+indicator,"Investment income: Interest income, Euro",INVINCIINC_EUR
+indicator,"Investment income: Net change in fair value of investments, Domestic currency",INVINCNCFVINV_XDC
+indicator,"Investment income: Net change in fair value of investments, Euro",INVINCNCFVINV_EUR
+indicator,"Investment income: Other income from investments, Domestic currency",INVINCOIFI_XDC
+indicator,"Investment income: Other income from investments, Euro",INVINCOIFI_EUR
+indicator,"Liquid assets, Domestic currency",LIQA_XDC
+indicator,"Liquid assets, Euro",LIQA_EUR
+indicator,"Liquid assets, US dollar",LIQA_USD
+indicator,"Loan concentration by economic activity, Domestic currency",AQ1_XDC
+indicator,"Loan concentration by economic activity, Euro",AQ1_EUR
+indicator,"Loan concentration by economic activity, US dollar",AQ1_USD
+indicator,"Loans after specific provisions, Assets, Domestic currency",F4ASP_A_XDC
+indicator,"Loans after specific provisions, Assets, Euro",F4ASP_A_EUR
+indicator,"Loans after specific provisions, Assets, US dollar",F4ASP_A_USD
+indicator,"Loans to Advanced Economies, Domestic currency",F4TAE_XDC
+indicator,"Loans to Advanced Economies, Euro",F4TAE_EUR
+indicator,"Loans to Advanced Economies, US dollar",F4TAE_USD
+indicator,"Loans to Domestic Economy, Domestic currency",F4TDE_XDC
+indicator,"Loans to Domestic Economy, Euro",F4TDE_EUR
+indicator,"Loans to Domestic Economy, US dollar",F4TDE_USD
+indicator,"Loans to Emerging Market and Developing Economies, Domestic currency",F4TEMDE_XDC
+indicator,"Loans to Emerging Market and Developing Economies, Euro",F4TEMDE_EUR
+indicator,"Loans to Emerging Market and Developing Economies, US dollar",F4TEMDE_USD
+indicator,"Loans to Emerging and Developing Asia, Domestic currency",F4TEDA_XDC
+indicator,"Loans to Emerging and Developing Asia, Euro",F4TEDA_EUR
+indicator,"Loans to Emerging and Developing Europe, Domestic currency",F4TEDE_XDC
+indicator,"Loans to Emerging and Developing Europe, Euro",F4TEDE_EUR
+indicator,"Loans to Emerging and Developing Europe, US dollar",F4TEDE_USD
+indicator,"Loans to Latin America and the Caribbean, Domestic currency",F4TLAC_XDC
+indicator,"Loans to Latin America and the Caribbean, Euro",F4TLAC_EUR
+indicator,"Loans to Latin America and the Caribbean, US dollar",F4TLAC_USD
+indicator,"Loans to Middle East and Central Asia, Domestic currency",F4TMECA_XDC
+indicator,"Loans to Middle East and Central Asia, Euro",F4TMECA_EUR
+indicator,"Loans to Middle East and Central Asia, US dollar",F4TMECA_USD
+indicator,"Loans to Sub-Saharan Africa, Domestic currency",F4TSSA_XDC
+indicator,"Loans to Sub-Saharan Africa, Euro",F4TSSA_EUR
+indicator,"Loans, Assets, Domestic currency",F4_A_XDC
+indicator,"Loans, Assets, Euro",F4_A_EUR
+indicator,"Loans, Assets, US dollar",F4_A_USD
+indicator,"Loans, Liabilities, Domestic currency",F4_L_XDC
+indicator,"Loans, Liabilities, Euro",F4_L_EUR
+indicator,"Loans, Liabilities, US dollar",F4_L_USD
+indicator,"Lowest interbank rate, Basis points",LINTBKR_BP
+indicator,"Maturity distribution of investments, 1 < 30 days, Percent",FSI321_PT
+indicator,"Maturity distribution of investments, < 31 days < 60 days, Percent",FSI322_PT
+indicator,"Maturity distribution of investments, >90 days, Percent",FSI320_PT
+indicator,"Net actuarial gains/losses, Domestic currency",NAGL_XDC
+indicator,"Net actuarial gains/losses, Euro",NAGL_EUR
+indicator,"Net change in technical reserves for future claims, Domestic currency",NCTRFC_XDC
+indicator,"Net change in technical reserves for future claims, Euro",NCTRFC_EUR
+indicator,"Net change in technical reserves for future claims, US dollar",NCTRFC_USD
+indicator,"Net equity of households in pension fund reserves, Domestic currency",NEHPFR_XDC
+indicator,"Net equity of households in pension fund reserves, Euro",NEHPFR_EUR
+indicator,"Net equity of households in pension fund reserves: Defined benefit, Domestic currency",NEHPFRDB_XDC
+indicator,"Net equity of households in pension fund reserves: Defined benefit, Euro",NEHPFRDB_EUR
+indicator,"Net equity of households in pension fund reserves: Defined benefit, US dollar",NEHPFRDB_USD
+indicator,"Net equity of households in pension fund reserves: Defined contribution, Domestic currency",NEHPFRDC_XDC
+indicator,"Net equity of households in pension fund reserves: Defined contribution, Euro",NEHPFRDC_EUR
+indicator,"Net equity of households in pension fund reserves: Hybrid schemes, Domestic currency",NEHPFSHS_XDC
+indicator,"Net equity of households in pension fund reserves: Hybrid schemes, Euro",NEHPFSHS_EUR
+indicator,"Net income after taxes, Domestic currency",NINCATX_XDC
+indicator,"Net income after taxes, Euro",NINCATX_EUR
+indicator,"Net income after taxes, US dollar",NINCATX_USD
+indicator,"Net income before taxes, Domestic currency",NINCBTX_XDC
+indicator,"Net income before taxes, Euro",NINCBTX_EUR
+indicator,"Net income before taxes, US dollar",NINCBTX_USD
+indicator,"Net income from insurance activity, Domestic currency",NINCIACTY_XDC
+indicator,"Net income from insurance activity, Euro",NINCIACTY_EUR
+indicator,"Net income from insurance activity, US dollar",NINCIACTY_USD
+indicator,"Net interest income, Domestic currency",NINTINC_XDC
+indicator,"Net interest income, Euro",NINTINC_EUR
+indicator,"Net interest income, US dollar",NINTINC_USD
+indicator,"Net investment income, Domestic currency",NINVINC_XDC
+indicator,"Net investment income, Euro",NINVINC_EUR
+indicator,"Net open position in foreign currency for on-balance-sheet items, Domestic currency",NOPFCOBSI_XDC
+indicator,"Net open position in foreign currency for on-balance-sheet items, Euro",NOPFCOBSI_EUR
+indicator,"Net open position in foreign currency for on-balance-sheet items, US dollar",NOPFCOBSI_USD
+indicator,"Net operating income, Domestic currency",NOPTINC_XDC
+indicator,"Net operating income, Euro",NOPTINC_EUR
+indicator,"Net operating income, US dollar",NOPTINC_USD
+indicator,"Net worth, Domestic currency",NW_XDC
+indicator,"Net worth, Euro",NW_EUR
+indicator,"Non-interest Expenses: Personnel costs, Domestic currency",NNINTEXPPC_XDC
+indicator,"Non-interest Expenses: Personnel costs, Euro",NNINTEXPPC_EUR
+indicator,"Non-interest Expenses: Personnel costs, US dollar",NNINTEXPPC_USD
+indicator,"Non-interest expenses: Other expenses, Domestic currency",NNINTEXPOEXP_XDC
+indicator,"Non-interest expenses: Other expenses, Euro",NNINTEXPOEXP_EUR
+indicator,"Non-interest expenses: Other expenses, US dollar",NNINTEXPOEXP_USD
+indicator,"Nonfinancial assets, Assets, Domestic currency",NFA_A_XDC
+indicator,"Nonfinancial assets, Assets, Euro",NFA_A_EUR
+indicator,"Nonfinancial assets, Assets, US dollar",NFA_A_USD
+indicator,"Nonfinancial assets: Consumer durable goods, Assets, Domestic currency",NFACDG_A_XDC
+indicator,"Nonfinancial assets: Consumer durable goods, Assets, Euro",NFACDG_A_EUR
+indicator,"Nonfinancial assets: Consumer durable goods, Assets, US dollar",NFACDG_A_USD
+indicator,"Nonfinancial assets: Equipment, Assets, Domestic currency",NFAEQ_A_XDC
+indicator,"Nonfinancial assets: Equipment, Assets, Euro",NFAEQ_A_EUR
+indicator,"Nonfinancial assets: Equipment, Assets, US dollar",NFAEQ_A_USD
+indicator,"Nonfinancial assets: Intellectual property products, Assets, Domestic currency",NFAIPP_A_XDC
+indicator,"Nonfinancial assets: Intellectual property products, Assets, Euro",NFAIPP_A_EUR
+indicator,"Nonfinancial assets: Intellectual property products, Assets, US dollar",NFAIPP_A_USD
+indicator,"Nonfinancial assets: Inventories, Assets, Domestic currency",NFAINV_A_XDC
+indicator,"Nonfinancial assets: Inventories, Assets, Euro",NFAINV_A_EUR
+indicator,"Nonfinancial assets: Inventories, Assets, US dollar",NFAINV_A_USD
+indicator,"Nonfinancial assets: Property for investment, Assets, Domestic currency",NFAPFINV_A_XDC
+indicator,"Nonfinancial assets: Property for investment, Assets, Euro",NFAPFINV_A_EUR
+indicator,"Nonfinancial assets: Property for investment, Assets, US dollar",NFAPFINV_A_USD
+indicator,"Nonfinancial assets: Property for own use, Assets, Domestic currency",NFAPFOU_A_XDC
+indicator,"Nonfinancial assets: Property for own use, Assets, Euro",NFAPFOU_A_EUR
+indicator,"Nonfinancial assets: Property for own use, Assets, US dollar",NFAPFOU_A_USD
+indicator,"Nonfinancial assets: Real estate, Assets, Domestic currency",NFARE_A_XDC
+indicator,"Nonfinancial assets: Real estate, Assets, Euro",NFARE_A_EUR
+indicator,"Nonfinancial assets: Real estate, Assets, US dollar",NFARE_A_USD
+indicator,"Nonfinancial assets: other, Assets, Domestic currency",NFAOTH_A_XDC
+indicator,"Nonfinancial assets: other, Assets, Euro",NFAOTH_A_EUR
+indicator,"Nonfinancial assets: other, Assets, US dollar",NFAOTH_A_USD
+indicator,"Noninterbank loans to Central bank, Assets, Domestic currency",NINTBKF4_T_S121_A_XDC
+indicator,"Noninterbank loans to Central bank, Assets, Euro",NINTBKF4_T_S121_A_EUR
+indicator,"Noninterbank loans to Central bank, Assets, US dollar",NINTBKF4_T_S121_A_USD
+indicator,"Noninterbank loans to General government, Assets, Euro",NINTBKF4_T_S13_A_EUR
+indicator,"Noninterbank loans to General government, Assets, US dollar",NINTBKF4_T_S13_A_USD
+indicator,"Noninterbank loans to Non-financial corporations, Assets, Domestic currency",NINTBKF4_T_S11_A_XDC
+indicator,"Noninterbank loans to Non-financial corporations, Assets, Euro",TNINTBKF4_T_S11_A_EUR
+indicator,"Noninterbank loans to Non-financial corporations, Assets, US dollar",TNINTBKF4_T_S11_A_USD
+indicator,"Noninterbank loans to Nonresidents, Assets, Domestic currency",NINTBKF4_T_NRES_A_XDC
+indicator,"Noninterbank loans to Nonresidents, Assets, Euro",NINTBKF4_T_NRES_A_EUR
+indicator,"Noninterbank loans to Nonresidents, Assets, US dollar",NINTBKF4_T_NRES_A_USD
+indicator,"Noninterbank loans to Other domestic sectors, Assets, Domestic currency",NINTBKF4_T_ODS_A_XDC
+indicator,"Noninterbank loans to Other domestic sectors, Assets, Euro",NINTBKF4_T_ODS_A_EUR
+indicator,"Noninterbank loans to Other domestic sectors, Assets, US dollar",NINTBKF4_T_ODS_A_USD
+indicator,"Noninterbank loans to Other financial corporations, Assets, Domestic currency",NINTBKF4_T_S12R_A_XDC
+indicator,"Noninterbank loans to Other financial corporations, Assets, Euro",NINTBKF4_T_S12R_A_EUR
+indicator,"Noninterbank loans to Other financial corporations, Assets, US dollar",NINTBKF4_T_S12R_A_USD
+indicator,"Noninterbank loans, Assets, Domestic currency",NINTBKF4_A_XDC
+indicator,"Noninterbank loans, Assets, Euro",NINTBKF4_A_EUR
+indicator,"Noninterbank loans, Assets, US dollar",NINTBKF4_A_USD
+indicator,"Noninterbank loans, General government, Assets, Domestic currency",NINTBKF4_S13_A_XDC
+indicator,"Noninterest expenses and provisions, Domestic currency",NNINTEXPP_XDC
+indicator,"Noninterest expenses and provisions, Euro",NNINTEXPP_EUR
+indicator,"Noninterest expenses, Domestic currency",NNINTEXP_XDC
+indicator,"Noninterest expenses, Euro",NNINTEXP_EUR
+indicator,"Noninterest expenses, US dollar",NNINTEXP_USD
+indicator,"Noninterest income, Domestic currency",NNNINTINC_XDC
+indicator,"Noninterest income, Euro",NNNINTINC_EUR
+indicator,"Noninterest income, US dollar",NNNINTINC_USD
+indicator,"Noninterest income: Fees and commissions receivable, Domestic currency",NNINTINCFCR_XDC
+indicator,"Noninterest income: Fees and commissions receivable, Euro",NNINTINCFCR_EUR
+indicator,"Noninterest income: Fees and commissions receivable, US dollar",NNINTINCFCR_USD
+indicator,"Noninterest income: Gains or losses on financial instruments, Domestic currency",NNINTINCGLFI_XDC
+indicator,"Noninterest income: Gains or losses on financial instruments, Euro",NNINTINCGLFI_EUR
+indicator,"Noninterest income: Gains or losses on financial instruments, US dollar",NNINTINCGLFI_USD
+indicator,"Noninterest income: Prorated earnings, Domestic currency",NNINTINCPE_XDC
+indicator,"Noninterest income: Prorated earnings, Euro",NNINTINCPE_EUR
+indicator,"Noninterest income: Prorated earnings, US dollar",NNINTINCPE_USD
+indicator,"Noninterest income: other income, Domestic currency",NNNINTINCO_XDC
+indicator,"Noninterest income: other income, Euro",NNNINTINCO_EUR
+indicator,"Noninterest income: other income, US dollar",NNNINTINCO_USD
+indicator,"Nonperforming loans, Domestic currency",NPF4_XDC
+indicator,"Nonperforming loans, Euro",NPF4_EUR
+indicator,"Nonperforming loans, US dollar",NPF4_USD
+indicator,"Other comprehensive income (loss) net of tax, Domestic currency",OCINCNOT_XDC
+indicator,"Other comprehensive income (loss) net of tax, Euro",OCINCNOT_EUR
+indicator,"Other comprehensive income (loss) net of tax, US dollar",OCINCNOT_USD
+indicator,"Other currency and deposits, Liabilities, Domestic currency",OF2_L_XDC
+indicator,"Other currency and deposits, Liabilities, Euro",OF2_L_EUR
+indicator,"Other currency and deposits, Liabilities, US dollar",OF2_L_USD
+indicator,"Other debt instruments, Liabilities, Domestic currency",OF4_L_XDC
+indicator,"Other debt instruments, Liabilities, Euro",OF4_L_EUR
+indicator,"Other financial assets, Assets, Domestic currency",OFA_A_XDC
+indicator,"Other financial assets, Assets, Euro",OFA_A_EUR
+indicator,"Other financial assets, Assets, US dollar",OFA_A_USD
+indicator,"Other income (net), Domestic currency",OINCN_XDC
+indicator,"Other income (net), Euro",OINCN_EUR
+indicator,"Other income (net), US dollar",OINCN_USD
+indicator,"Other income, Domestic currency",OTHINC_XDC
+indicator,"Other income, Euro",OTHINC_EUR
+indicator,"Other liabilities, Domestic currency",OLIB_L_XDC
+indicator,"Other liabilities, Euro",OLIB_L_EUR
+indicator,"Other liabilities, US dollar",OLIB_L_USD
+indicator,"Other operating expenses, Domestic currency",OOEXP_XDC
+indicator,"Other operating expenses, Euro",OOEXP_EUR
+indicator,"Other operating expenses, US dollar",OOEXP_USD
+indicator,"Other operating expenses: Other expenses, Domestic currency",OOEOE_XDC
+indicator,"Other operating expenses: Other expenses, Euro",OOEOE_EUR
+indicator,"Other operating expenses: Other expenses, US dollar",OOEOE_USD
+indicator,"Other operating expenses: Personnel costs, Domestic currency",OOXPC_XDC
+indicator,"Other operating expenses: Personnel costs, Euro",OOXPC_EUR
+indicator,"Other operating expenses: Personnel costs, US dollar",OOXPC_USD
+indicator,"Other operating expenses: Real estate expenses or nonfinancial assets depreciation, Domestic currency",OOEXPREX_XDC
+indicator,"Other operating expenses: Real estate expenses or nonfinancial assets depreciation, Euro",OOEXPREX_EUR
+indicator,"Other operating expenses: Real estate expenses or nonfinancial assets depreciation, US dollar",OOEXPREX_USD
+indicator,"Other operating expenses: Underwriting expenses, Domestic currency",OOEXPUE_XDC
+indicator,"Other operating expenses: Underwriting expenses, Euro",OOEXPUE_EUR
+indicator,"Other operating expenses: Underwriting expenses, US dollar",OOEXPUE_USD
+indicator,"Other operating income, Domestic currency",OOINC_XDC
+indicator,"Other operating income, Euro",OOINC_EUR
+indicator,"Other operating income, US dollar",OOINC_USD
+indicator,"Other operating income: Commissions received, Domestic currency",OOINCCR_XDC
+indicator,"Other operating income: Commissions received, Euro",OOINCCR_EUR
+indicator,"Other operating income: Commissions received, US dollar",OOINCCR_USD
+indicator,"Other operating income: Gains and losses from sales of fixed assets, Domestic currency",OOINCGLSFA_XDC
+indicator,"Other operating income: Gains and losses from sales of fixed assets, Euro",OOINCGLSFA_EUR
+indicator,"Other operating income: Gains and losses from sales of fixed assets, US dollar",OOINCGLSFA_USD
+indicator,"Other operating income: Other income, Domestic currency",OOIOI_XDC
+indicator,"Other operating income: Other income, Euro",OOIOI_EUR
+indicator,"Other operating income: Other income, US dollar",OOIOI_USD
+indicator,"Other operating income: Real estate income, Domestic currency",OOINCREI_XDC
+indicator,"Other operating income: Real estate income, Euro",OOINCREI_EUR
+indicator,"Other operating income: Real estate income, US dollar",OOINCREI_USD
+indicator,"Other supervisory deductions, Domestic currency",OSUPDEC_XDC
+indicator,"Other supervisory deductions, Euro",OSUPDEC_EUR
+indicator,"Other supervisory deductions, US dollar",OSUPDEC_USD
+indicator,"Pension benefit surplus, Assets, Domestic currency",PBENFS_A_XDC
+indicator,"Pension benefit surplus, Assets, Euro",PBENFS_A_EUR
+indicator,"Premiums earned net of reinsurance, Domestic currency",PENR_XDC
+indicator,"Premiums earned net of reinsurance, Euro",PENR_EUR
+indicator,"Premiums earned net of reinsurance, US dollar",PENR_USD
+indicator,"Premiums earned net of reinsurance: Gross premium earned, Domestic currency",PENRGPE_XDC
+indicator,"Premiums earned net of reinsurance: Gross premium earned, Euro",PENRGPE_EUR
+indicator,"Premiums earned net of reinsurance: Gross premium earned, US dollar",PENRGPE_USD
+indicator,"Premiums earned net of reinsurance: Reinsurers' share of gross premiums earned, Domestic currency",PENRRSGP_XDC
+indicator,"Premiums earned net of reinsurance: Reinsurers' share of gross premiums earned, Euro",PENRRSGP_EUR
+indicator,"Premiums earned net of reinsurance: Reinsurers' share of gross premiums earned, US dollar",PENRRSGP_USD
+indicator,"Premiums earned net of reinsurance: Transfer of premium reserves from other companies, Domestic currency",PENRTPR_XDC
+indicator,"Premiums earned net of reinsurance: Transfer of premium reserves from other companies, Euro",PENRTPR_EUR
+indicator,"Premiums earned net of reinsurance: Transfer of premium reserves from other companies, US dollar",PENRTPR_USD
+indicator,"Property income receivable, Domestic currency",PTYINCR_XDC
+indicator,"Property income receivable, Euro",PTYINCR_EUR
+indicator,"Property income receivable, US dollar",PTYINCR_USD
+indicator,"Provisions (net), Domestic currency",PROVN_XDC
+indicator,"Provisions (net), Euro",PROVN_EUR
+indicator,"Provisions (net), US dollar",PROVN_USD
+indicator,"Provisions (net): Loan loss provisions, Domestic currency",PROVNLLP_XDC
+indicator,"Provisions (net): Loan loss provisions, Euro",PROVNLLP_EUR
+indicator,"Provisions (net): Loan loss provisions, US dollar",PROVNLLP_USD
+indicator,"Provisions (net): Other financial asset provisions, Domestic currency",PROVNOFAP_XDC
+indicator,"Provisions (net): Other financial asset provisions, Euro",PROVNOFAP_EUR
+indicator,"Provisions (net): Other financial asset provisions, US dollar",PROVNOFAP_USD
+indicator,"Reference deposit rate, Basis points",REFDEPRT_BP
+indicator,"Reference lending rate, Basis points",REFLEPRT_BP
+indicator,"Reinsurance claims, Assets, Domestic currency",RINCC_A_XDC
+indicator,"Reinsurance claims, Assets, Euro",RINCC_A_EUR
+indicator,"Reinsurance claims, Assets, US dollar",RINCC_A_USD
+indicator,"Reinsurance claims: Reinsurance receivable, Assets, Domestic currency",RINCCRR_A_XDC
+indicator,"Reinsurance claims: Reinsurance receivable, Assets, Euro",RINCCRR_A_EUR
+indicator,"Reinsurance claims: Reinsurance receivable, Assets, US dollar",RINCCRR_A_USD
+indicator,"Reinsurance claims: Reinsurance recoverable, Assets, Domestic currency",RINCCRREC_A_XDC
+indicator,"Reinsurance claims: Reinsurance recoverable, Assets, Euro",RINCCRREC_A_EUR
+indicator,"Reinsurance claims: Reinsurance recoverable, Assets, US dollar",RINCCRREC_A_USD
+indicator,"Required amount of stable funding, Domestic currency",RASF_XDC
+indicator,"Required amount of stable funding, Euro",RASF_EUR
+indicator,"Required amount of stable funding, US dollar",RASF_USD
+indicator,"Residential real estate loans, Domestic currency",RREF4_XDC
+indicator,"Residential real estate loans, Euro",RREF4_EUR
+indicator,"Residential real estate loans, US dollar",RREF4_USD
+indicator,"Retained earnings, Domestic currency",RETEARN_XDC
+indicator,"Retained earnings, Euro",RETEARN_EUR
+indicator,"Retained earnings, US dollar",RETEARN_USD
+indicator,"Revenue from sales of goods and services (excluding indirect sales taxes), Domestic currency",SGS_XDC
+indicator,"Revenue from sales of goods and services (excluding indirect sales taxes), Euro",SGS_EUR
+indicator,"Revenue from sales of goods and services (excluding indirect sales taxes), US dollar",SGS_USD
+indicator,"Risk-weighted assets, Domestic currency",RWA_XDC
+indicator,"Risk-weighted assets, Euro",RWA_EUR
+indicator,"Risk-weighted assets, US dollar",RWA_USD
+indicator,"Sectoral distribution of investments, : Central Government, Percent",SDINV_Z_S1311MIXED_PT
+indicator,"Sectoral distribution of investments, : Central bank, Percent",SDINV_Z_S121_PT
+indicator,"Sectoral distribution of investments, : Deposit Takers, Percent",SDINV_Z_DT_PT
+indicator,"Sectoral distribution of investments, : Non-financial corporations, Percent",SDINV_Z_S11_PT
+indicator,"Sectoral distribution of investments, : Nonresidents, Percent",SDINV_Z_NRES_PT
+indicator,"Sectoral distribution of investments, : Other financial corporations, Percent",SDINV_Z_S12R_PT
+indicator,"Sectoral distribution of investments, : Other general government, Percent",SDINV_Z_S13U_PT
+indicator,"Sectoral distribution of investments, : Residents, Percent",SDINV_Z_RESS_PT
+indicator,"Sectoral distribution of investments, : Residents, US dollar",SDINV_Z_RESS_USD
+indicator,"Short term liabilities, Domestic currency",STL_XDC
+indicator,"Short term liabilities, Euro",STL_EUR
+indicator,"Short term liabilities, US dollar",STL_USD
+indicator,"Specific provisions, Assets, Domestic currency",SP_A_XDC
+indicator,"Specific provisions, Assets, Euro",SP_A_EUR
+indicator,"Specific provisions, Assets, US dollar",SP_A_USD
+indicator,"Taxes including social security contributions and other current transfers, Domestic currency",TSSCCT_XDC
+indicator,"Taxes including social security contributions and other current transfers, Euro",TSSCCT_EUR
+indicator,"Taxes including social security contributions and other current transfers, US dollar",TSSCCT_USD
+indicator,"Tier 1 capital less corresponding supervisory deductions, Domestic currency",T1KXCSD_XDC
+indicator,"Tier 1 capital less corresponding supervisory deductions, Euro",T1KXCSD_EUR
+indicator,"Tier 1 capital less corresponding supervisory deductions, US dollar",T1KXCSD_USD
+indicator,"Tier 2 capital less corresponding supervisory deductions, Domestic currency",T2KXCSD_XDC
+indicator,"Tier 2 capital less corresponding supervisory deductions, Euro",T2KXCSD_EUR
+indicator,"Tier 2 capital less corresponding supervisory deductions, US dollar",T2KXCSD_USD
+indicator,"Tier 3 capital, Domestic currency",T3K_XDC
+indicator,"Tier 3 capital, Euro",T3K_EUR
+indicator,"Tier 3 capital, US dollar",T3K_USD
+indicator,"Total administrative expenses, Domestic currency",TAE_XDC
+indicator,"Total administrative expenses, Euro",TAE_EUR
+indicator,"Total assets, Assets, Domestic currency",TA_A_XDC
+indicator,"Total assets, Assets, Euro",TA_A_EUR
+indicator,"Total assets, Assets, US dollar",TA_A_USD
+indicator,"Total assets, Domestic currency",TA_XDC
+indicator,"Total assets, Euro",TA_EUR
+indicator,"Total assets, US dollar",TA_USD
+indicator,"Total debt in foreign currency, Domestic currency",TDEBTFC_XDC
+indicator,"Total debt in foreign currency, US dollar",TDEBTFC_USD
+indicator,"Total debt to nonresidents, Domestic currency",TDEBTTNR_XDC
+indicator,"Total debt to nonresidents, Euro",TDEBTTNR_EUR
+indicator,"Total financial system assets, Domestic currency",TFSA_XDC
+indicator,"Total financial system assets, Euro",TFSA_EUR
+indicator,"Total financial system assets, US dollar",TFSA_USD
+indicator,"Total liabilities and capital and reserves, Domestic currency",BST_XDC
+indicator,"Total liabilities and capital and reserves, Euro",BST_EUR
+indicator,"Total liabilities and capital and reserves, US dollar",BST_USD
+indicator,"Total liabilities, Domestic currency",TL_L_XDC
+indicator,"Total liabilities, Euro",TL_L_EUR
+indicator,"Total liabilities, US dollar",TL_L_USD
+indicator,"Total net cash outflows over the next 30 calendar days, Domestic currency",TNCOON30_XDC
+indicator,"Total net cash outflows over the next 30 calendar days, Euro",TNCOON30_EUR
+indicator,"Total net cash outflows over the next 30 calendar days, US dollar",TNCOON30_USD
+indicator,"Total net open position in foreign currency, Domestic currency",TNOPFC_XDC
+indicator,"Total net open position in foreign currency, Euro",TNOPFC_EUR
+indicator,"Total net open position in foreign currency, US dollar",TNOPFC_USD
+indicator,"Total regulatory capital, Domestic currency",TREGK_XDC
+indicator,"Total regulatory capital, Euro",TREGK_EUR
+indicator,"Total regulatory capital, US dollar",TREGK_USD
+indicator,"Trade credit, Assets, Domestic currency",TRDCRT_A_XDC
+indicator,"Trade credit, Assets, Euro",TRDCRT_A_EUR
+indicator,"Trade credit, Assets, US dollar",TRDCRT_A_USD
+indicator,"Trade credit, Liabilities, Domestic currency",TRDCRT_L_XDC
+indicator,"Trade credit, Liabilities, Euro",TRDCRT_L_EUR
+indicator,"Trade credit, Liabilities, US dollar",TRDCRT_L_USD
+indicator,"Value of large exposures, Domestic currency",VLEXP_XDC
+indicator,"Value of large exposures, Euro",VLEXP_EUR
+indicator,"Value of large exposures, US dollar",VLEXP_USD
+indicator,"Wages and salaries, Domestic currency",WS_XDC
+indicator,"Wages and salaries, Euro",WS_EUR
+indicator,"Wages and salaries, US dollar",WS_USD
+sector,Deposit takers,S12CFSI
+sector,Households,S14
+sector,Insurance corporations,S128
+sector,Life insurance corporations,S1281
+sector,Money market funds,S123
+sector,Non-financial corporations,S11
+sector,Non-life insurance corporations,S1282
+sector,Other financial corporations,S12R
+sector,Other financial corporations: other,S12RO
+sector,Pension funds,S129
+sector,Total economy,S1
