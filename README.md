@@ -11,8 +11,8 @@
 | 1. Предметная область, карта данных, DDL | [data_map.md](docs/analysis/data_map.md), [er_diagram.md](docs/diagrams/er_diagram.md), [data_flow.md](docs/analysis/data_flow.md), [schema.sql](sql/schema.sql) | готово |
 | 2. Матрица доступа, защита данных | [access_matrix.md](docs/analysis/access_matrix.md) | готово |
 | 3. Аналитические запросы, MATERIALIZED VIEW | [queries.sql](sql/queries.sql) | готово |
-| 4. Функции, триггеры, аудит | [triggers_functions.sql](sql/triggers_functions.sql) | есть, ведёт администратор |
-| 5. Роли и права | [roles.sql](sql/roles.sql) | есть, ведёт администратор |
+| 4. Функции, триггеры, аудит | [triggers_functions.sql](sql/triggers_functions.sql) | готово |
+| 5. Роли и права | [roles.sql](sql/roles.sql) | готово |
 | 6–7. Python, EXPLAIN ANALYZE, `seed.sql`, `report.pdf` | — | не начато |
 
 ## Структура
@@ -33,7 +33,7 @@ sql/
 
 ## Запуск
 
-PostgreSQL 15 или новее (представление использует `security_invoker`)
+Через GitBash, нужен PostgreSQL 15+
 
 ```bash
 ./init.sh
@@ -45,7 +45,7 @@ PostgreSQL 15 или новее (представление использует
 - **Связь «многие ко многим»** между рядами и наблюдениями через `series_observation`; у `observation` собственный ключ.
 - **Представление** `v_observation_flat` скрывает цепочку из 7 соединений; на нём построены запросы 1, 2, 4, 5, 6. Запрос 3 оставлен на таблицах, чтобы показать `JOIN` и `GROUP BY` явно.
 - **MATERIALIZED VIEW** `mv_financial_stability_dashboard`: последние значения капитала, проблемных кредитов и ликвидности с уровнем риска.
-- **Защита:** [матрица доступа](docs/analysis/access_matrix.md), 4 роли, RLS на журнале аудита.
+- **Защита данных:** [матрица доступа](docs/analysis/access_matrix.md), 4 роли, RLS на журнале аудита.
 
 ## Соответствие требованиям методички
 
