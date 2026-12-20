@@ -1,0 +1,78 @@
+Subquery Scan on latest  (cost=10280.46..12603.62 rows=1546 width=168) (actual time=151.691..212.798 rows=117 loops=1)
+  Buffers: shared hit=253882
+  ->  GroupAggregate  (cost=10280.46..12561.10 rows=1546 width=136) (actual time=151.687..212.720 rows=117 loops=1)
+        Group Key: c.country_name, sec.sector_name
+        Filter: (max(o.period_start) FILTER (WHERE (((((max(o.obs_value) FILTER (WHERE ((i.indicator_name)::text = 'Total regulatory capital, Domestic currency'::text))) / NULLIF((max(o.obs_value) FILTER (WHERE ((i.indicator_name)::text = 'Risk-weighted assets, Domestic currency'::text))), '0'::numeric)) * '100'::numeric) IS NOT NULL) OR ((((max(o.obs_value) FILTER (WHERE ((i.indicator_name)::text = 'Nonperforming loans, Domestic currency'::text))) / NULLIF((max(o.obs_value) FILTER (WHERE ((i.indicator_name)::text = 'Gross loans, Assets, Domestic currency'::text))), '0'::numeric)) * '100'::numeric) IS NOT NULL) OR ((((max(o.obs_value) FILTER (WHERE ((i.indicator_name)::text = 'Liquid assets, Domestic currency'::text))) / NULLIF((max(o.obs_value) FILTER (WHERE ((i.indicator_name)::text = 'Short term liabilities, Domestic currency'::text))), '0'::numeric)) * '100'::numeric) IS NOT NULL))) IS NOT NULL)
+        Rows Removed by Filter: 12
+        Buffers: shared hit=253882
+        ->  GroupAggregate  (cost=10280.46..11096.36 rows=15541 width=240) (actual time=150.641..173.665 rows=14732 loops=1)
+              Group Key: c.country_name, sec.sector_name, f.freq_name, o.period_start
+              Buffers: shared hit=253882
+              ->  Sort  (cost=10280.46..10319.31 rows=15541 width=109) (actual time=150.617..153.849 rows=82635 loops=1)
+                    Sort Key: c.country_name, sec.sector_name, f.freq_name, o.period_start
+                    Sort Method: quicksort  Memory: 13994kB
+                    Buffers: shared hit=253882
+                    ->  Nested Loop  (cost=12.51..9198.51 rows=15541 width=109) (actual time=0.090..72.962 rows=82635 loops=1)
+                          Buffers: shared hit=253882
+                          ->  Nested Loop  (cost=12.09..1971.69 rows=15541 width=104) (actual time=0.086..17.223 rows=82635 loops=1)
+                                Buffers: shared hit=5976
+                                ->  Nested Loop  (cost=11.66..744.26 rows=482 width=100) (actual time=0.082..2.483 rows=1618 loops=1)
+                                      Buffers: shared hit=929
+                                      ->  Hash Join  (cost=11.52..732.84 rows=482 width=94) (actual time=0.077..1.951 rows=1618 loops=1)
+                                            Hash Cond: (s.sector_id = sec.sector_id)
+                                            Buffers: shared hit=923
+                                            ->  Hash Join  (cost=10.27..729.84 rows=482 width=74) (actual time=0.064..1.728 rows=1618 loops=1)
+                                                  Hash Cond: (s.country_id = c.country_id)
+                                                  Buffers: shared hit=922
+                                                  ->  Nested Loop  (cost=6.03..724.30 rows=482 width=62) (actual time=0.040..1.421 rows=1618 loops=1)
+                                                        Buffers: shared hit=921
+                                                        ->  Hash Join  (cost=1.11..17.80 rows=6 width=54) (actual time=0.010..0.091 rows=6 loops=1)
+                                                              Hash Cond: (i.unit_id = u.unit_id)
+                                                              Buffers: shared hit=8
+                                                              ->  Seq Scan on indicator i  (cost=0.00..16.66 rows=6 width=56) (actual time=0.004..0.072 rows=6 loops=1)
+                                                                    Filter: ((indicator_name)::text = ANY ('{"Nonperforming loans, Domestic currency","Gross loans, Assets, Domestic currency","Total regulatory capital, Domestic currency","Risk-weighted assets, Domestic currency","Liquid assets, Domestic currency","Short term liabilities, Domestic currency"}'::text[]))
+                                                                    Rows Removed by Filter: 546
+                                                                    Buffers: shared hit=7
+                                                              ->  Hash  (cost=1.05..1.05 rows=5 width=2) (actual time=0.003..0.005 rows=5 loops=1)
+                                                                    Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                                                    Buffers: shared hit=1
+                                                                    ->  Seq Scan on unit u  (cost=0.00..1.05 rows=5 width=2) (actual time=0.002..0.002 rows=5 loops=1)
+                                                                          Buffers: shared hit=1
+                                                        ->  Bitmap Heap Scan on series s  (cost=4.92..116.94 rows=81 width=12) (actual time=0.028..0.184 rows=270 loops=6)
+                                                              Recheck Cond: (indicator_id = i.indicator_id)
+                                                              Heap Blocks: exact=898
+                                                              Buffers: shared hit=913
+                                                              ->  Bitmap Index Scan on idx_series_ind_sec_freq  (cost=0.00..4.90 rows=81 width=0) (actual time=0.014..0.014 rows=270 loops=6)
+                                                                    Index Cond: (indicator_id = i.indicator_id)
+                                                                    Buffers: shared hit=15
+                                                  ->  Hash  (cost=2.44..2.44 rows=144 width=16) (actual time=0.022..0.023 rows=144 loops=1)
+                                                        Buckets: 1024  Batches: 1  Memory Usage: 15kB
+                                                        Buffers: shared hit=1
+                                                        ->  Seq Scan on country c  (cost=0.00..2.44 rows=144 width=16) (actual time=0.002..0.009 rows=144 loops=1)
+                                                              Buffers: shared hit=1
+                                            ->  Hash  (cost=1.11..1.11 rows=11 width=24) (actual time=0.010..0.010 rows=11 loops=1)
+                                                  Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                                  Buffers: shared hit=1
+                                                  ->  Seq Scan on sector sec  (cost=0.00..1.11 rows=11 width=24) (actual time=0.005..0.006 rows=11 loops=1)
+                                                        Buffers: shared hit=1
+                                      ->  Memoize  (cost=0.14..0.16 rows=1 width=10) (actual time=0.000..0.000 rows=1 loops=1618)
+                                            Cache Key: s.freq_code
+                                            Cache Mode: logical
+                                            Hits: 1615  Misses: 3  Evictions: 0  Overflows: 0  Memory Usage: 1kB
+                                            Buffers: shared hit=6
+                                            ->  Index Scan using frequency_pkey on frequency f  (cost=0.13..0.15 rows=1 width=10) (actual time=0.002..0.002 rows=1 loops=3)
+                                                  Index Cond: (freq_code = s.freq_code)
+                                                  Buffers: shared hit=6
+                                ->  Index Only Scan using pk_series_observation on series_observation so  (cost=0.43..1.96 rows=59 width=12) (actual time=0.003..0.006 rows=51 loops=1618)
+                                      Index Cond: (series_id = s.series_id)
+                                      Heap Fetches: 0
+                                      Buffers: shared hit=5047
+                          ->  Index Only Scan using idx_observation_cover on observation o  (cost=0.43..0.47 rows=1 width=21) (actual time=0.001..0.001 rows=1 loops=82635)
+                                Index Cond: (observation_id = so.observation_id)
+                                Heap Fetches: 0
+                                Buffers: shared hit=247906
+Settings: jit = 'off', work_mem = '64MB'
+Planning:
+  Buffers: shared hit=94
+Planning Time: 1.960 ms
+Execution Time: 212.903 ms

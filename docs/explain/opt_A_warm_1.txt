@@ -1,0 +1,170 @@
+Limit  (cost=164.76..164.76 rows=1 width=318) (actual time=13.178..13.193 rows=5 loops=1)
+  Buffers: shared hit=23031
+  CTE roa
+    ->  Hash Join  (cost=73.09..134.42 rows=1 width=50) (actual time=2.579..5.786 rows=1785 loops=1)
+          Hash Cond: (((c_1.country_name)::text = (c_2.country_name)::text) AND (o_1.period_start = o_2.period_start))
+          Buffers: shared hit=15926
+          ->  Nested Loop  (cost=5.59..66.32 rows=78 width=57) (actual time=0.084..2.321 rows=1826 loops=1)
+                Buffers: shared hit=7984
+                ->  Nested Loop  (cost=5.16..28.75 rows=78 width=52) (actual time=0.077..0.717 rows=1826 loops=1)
+                      Buffers: shared hit=680
+                      ->  Nested Loop  (cost=4.74..23.77 rows=2 width=48) (actual time=0.067..0.254 rows=116 loops=1)
+                            Buffers: shared hit=331
+                            ->  Nested Loop  (cost=4.59..23.44 rows=2 width=36) (actual time=0.062..0.176 rows=116 loops=1)
+                                  Buffers: shared hit=99
+                                  ->  Seq Scan on frequency f_1  (cost=0.00..1.04 rows=1 width=10) (actual time=0.011..0.013 rows=1 loops=1)
+                                        Filter: ((freq_name)::text = 'Annual'::text)
+                                        Rows Removed by Filter: 2
+                                        Buffers: shared hit=1
+                                  ->  Nested Loop  (cost=4.59..22.39 rows=2 width=30) (actual time=0.049..0.152 rows=116 loops=1)
+                                        Buffers: shared hit=98
+                                        ->  Seq Scan on sector sec_1  (cost=0.00..1.14 rows=1 width=24) (actual time=0.003..0.005 rows=1 loops=1)
+                                              Filter: ((sector_name)::text = 'Deposit takers'::text)
+                                              Rows Removed by Filter: 10
+                                              Buffers: shared hit=1
+                                        ->  Nested Loop  (cost=4.59..21.23 rows=2 width=10) (actual time=0.045..0.135 rows=116 loops=1)
+                                              Buffers: shared hit=97
+                                              ->  Nested Loop  (cost=0.28..9.41 rows=1 width=2) (actual time=0.021..0.023 rows=1 loops=1)
+                                                    Join Filter: (i_1.unit_id = u_1.unit_id)
+                                                    Buffers: shared hit=4
+                                                    ->  Index Scan using uq_indicator_name on indicator i_1  (cost=0.28..8.29 rows=1 width=4) (actual time=0.018..0.019 rows=1 loops=1)
+                                                          Index Cond: ((indicator_name)::text = 'Annualized net income after taxes, Domestic currency'::text)
+                                                          Buffers: shared hit=3
+                                                    ->  Seq Scan on unit u_1  (cost=0.00..1.05 rows=5 width=2) (actual time=0.002..0.002 rows=1 loops=1)
+                                                          Buffers: shared hit=1
+                                              ->  Bitmap Heap Scan on series s_1  (cost=4.32..11.80 rows=2 width=12) (actual time=0.023..0.098 rows=116 loops=1)
+                                                    Recheck Cond: ((indicator_id = i_1.indicator_id) AND (sector_id = sec_1.sector_id) AND (freq_code = f_1.freq_code))
+                                                    Heap Blocks: exact=91
+                                                    Buffers: shared hit=93
+                                                    ->  Bitmap Index Scan on idx_series_ind_sec_freq  (cost=0.00..4.32 rows=2 width=0) (actual time=0.012..0.013 rows=116 loops=1)
+                                                          Index Cond: ((indicator_id = i_1.indicator_id) AND (sector_id = sec_1.sector_id) AND (freq_code = f_1.freq_code))
+                                                          Buffers: shared hit=2
+                            ->  Index Scan using country_pkey on country c_1  (cost=0.14..0.16 rows=1 width=16) (actual time=0.000..0.000 rows=1 loops=116)
+                                  Index Cond: (country_id = s_1.country_id)
+                                  Buffers: shared hit=232
+                      ->  Index Only Scan using pk_series_observation on series_observation so_1  (cost=0.43..1.92 rows=57 width=12) (actual time=0.002..0.003 rows=16 loops=116)
+                            Index Cond: (series_id = s_1.series_id)
+                            Heap Fetches: 0
+                            Buffers: shared hit=349
+                ->  Index Scan using observation_pkey on observation o_1  (cost=0.43..0.48 rows=1 width=21) (actual time=0.001..0.001 rows=1 loops=1826)
+                      Index Cond: (observation_id = so_1.observation_id)
+                      Buffers: shared hit=7304
+          ->  Hash  (cost=66.32..66.32 rows=78 width=57) (actual time=2.487..2.492 rows=1815 loops=1)
+                Buckets: 2048 (originally 1024)  Batches: 1 (originally 1)  Memory Usage: 166kB
+                Buffers: shared hit=7942
+                ->  Nested Loop  (cost=5.59..66.32 rows=78 width=57) (actual time=0.031..2.151 rows=1815 loops=1)
+                      Buffers: shared hit=7942
+                      ->  Nested Loop  (cost=5.16..28.75 rows=78 width=52) (actual time=0.028..0.677 rows=1815 loops=1)
+                            Buffers: shared hit=682
+                            ->  Nested Loop  (cost=4.74..23.77 rows=2 width=48) (actual time=0.025..0.206 rows=116 loops=1)
+                                  Buffers: shared hit=333
+                                  ->  Nested Loop  (cost=4.59..23.44 rows=2 width=36) (actual time=0.023..0.133 rows=116 loops=1)
+                                        Buffers: shared hit=101
+                                        ->  Seq Scan on frequency f_2  (cost=0.00..1.04 rows=1 width=10) (actual time=0.001..0.001 rows=1 loops=1)
+                                              Filter: ((freq_name)::text = 'Annual'::text)
+                                              Rows Removed by Filter: 2
+                                              Buffers: shared hit=1
+                                        ->  Nested Loop  (cost=4.59..22.39 rows=2 width=30) (actual time=0.021..0.121 rows=116 loops=1)
+                                              Buffers: shared hit=100
+                                              ->  Seq Scan on sector sec_2  (cost=0.00..1.14 rows=1 width=24) (actual time=0.001..0.003 rows=1 loops=1)
+                                                    Filter: ((sector_name)::text = 'Deposit takers'::text)
+                                                    Rows Removed by Filter: 10
+                                                    Buffers: shared hit=1
+                                              ->  Nested Loop  (cost=4.59..21.23 rows=2 width=10) (actual time=0.020..0.109 rows=116 loops=1)
+                                                    Buffers: shared hit=99
+                                                    ->  Nested Loop  (cost=0.28..9.41 rows=1 width=2) (actual time=0.004..0.005 rows=1 loops=1)
+                                                          Join Filter: (i_2.unit_id = u_2.unit_id)
+                                                          Buffers: shared hit=4
+                                                          ->  Index Scan using uq_indicator_name on indicator i_2  (cost=0.28..8.29 rows=1 width=4) (actual time=0.003..0.004 rows=1 loops=1)
+                                                                Index Cond: ((indicator_name)::text = 'Average total assets, Domestic currency'::text)
+                                                                Buffers: shared hit=3
+                                                          ->  Seq Scan on unit u_2  (cost=0.00..1.05 rows=5 width=2) (actual time=0.000..0.001 rows=1 loops=1)
+                                                                Buffers: shared hit=1
+                                                    ->  Bitmap Heap Scan on series s_2  (cost=4.32..11.80 rows=2 width=12) (actual time=0.015..0.092 rows=116 loops=1)
+                                                          Recheck Cond: ((indicator_id = i_2.indicator_id) AND (sector_id = sec_2.sector_id) AND (freq_code = f_2.freq_code))
+                                                          Heap Blocks: exact=93
+                                                          Buffers: shared hit=95
+                                                          ->  Bitmap Index Scan on idx_series_ind_sec_freq  (cost=0.00..4.32 rows=2 width=0) (actual time=0.008..0.008 rows=116 loops=1)
+                                                                Index Cond: ((indicator_id = i_2.indicator_id) AND (sector_id = sec_2.sector_id) AND (freq_code = f_2.freq_code))
+                                                                Buffers: shared hit=2
+                                  ->  Index Scan using country_pkey on country c_2  (cost=0.14..0.16 rows=1 width=16) (actual time=0.000..0.000 rows=1 loops=116)
+                                        Index Cond: (country_id = s_2.country_id)
+                                        Buffers: shared hit=232
+                            ->  Index Only Scan using pk_series_observation on series_observation so_2  (cost=0.43..1.92 rows=57 width=12) (actual time=0.002..0.003 rows=16 loops=116)
+                                  Index Cond: (series_id = s_2.series_id)
+                                  Heap Fetches: 0
+                                  Buffers: shared hit=349
+                      ->  Index Scan using observation_pkey on observation o_2  (cost=0.43..0.48 rows=1 width=21) (actual time=0.001..0.001 rows=1 loops=1815)
+                            Index Cond: (observation_id = so_2.observation_id)
+                            Buffers: shared hit=7260
+  ->  Sort  (cost=30.34..30.34 rows=1 width=318) (actual time=13.177..13.179 rows=5 loops=1)
+        Sort Key: r.roa_pct DESC NULLS LAST
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=23031
+        ->  Nested Loop Left Join  (cost=1.74..30.33 rows=1 width=318) (actual time=7.090..13.147 rows=85 loops=1)
+              Buffers: shared hit=23031
+              ->  Nested Loop  (cost=0.05..0.10 rows=1 width=254) (actual time=7.024..10.757 rows=85 loops=1)
+                    Join Filter: (r.period_start = (max(roa.period_start)))
+                    Rows Removed by Join Filter: 1700
+                    Buffers: shared hit=15926
+                    ->  CTE Scan on roa r  (cost=0.00..0.02 rows=1 width=254) (actual time=2.581..2.670 rows=1785 loops=1)
+                          Buffers: shared hit=7961
+                    ->  Aggregate  (cost=0.05..0.06 rows=1 width=4) (actual time=0.004..0.004 rows=1 loops=1785)
+                          Buffers: shared hit=7965
+                          ->  HashAggregate  (cost=0.02..0.04 rows=1 width=4) (actual time=0.002..0.003 rows=21 loops=1785)
+                                Group Key: roa.period_start
+                                Filter: (count(*) >= 20)
+                                Batches: 1  Memory Usage: 24kB
+                                Rows Removed by Filter: 4
+                                Buffers: shared hit=7965
+                                ->  CTE Scan on roa  (cost=0.00..0.02 rows=1 width=4) (actual time=0.000..3.503 rows=1785 loops=1)
+                                      Buffers: shared hit=7965
+              ->  Nested Loop  (cost=1.69..30.20 rows=1 width=27) (actual time=0.025..0.027 rows=1 loops=85)
+                    Join Filter: (i.unit_id = u.unit_id)
+                    Buffers: shared hit=7105
+                    ->  Nested Loop  (cost=1.69..29.09 rows=1 width=29) (actual time=0.024..0.027 rows=1 loops=85)
+                          Buffers: shared hit=7020
+                          ->  Index Scan using uq_indicator_name on indicator i  (cost=0.28..8.29 rows=1 width=4) (actual time=0.001..0.001 rows=1 loops=85)
+                                Index Cond: ((indicator_name)::text = 'Gross loans, Assets, Domestic currency'::text)
+                                Buffers: shared hit=255
+                          ->  Nested Loop  (cost=1.42..20.79 rows=1 width=29) (actual time=0.022..0.025 rows=1 loops=85)
+                                Join Filter: (o.period_start = r.period_start)
+                                Rows Removed by Join Filter: 15
+                                Buffers: shared hit=6765
+                                ->  Nested Loop  (cost=0.99..20.29 rows=1 width=24) (actual time=0.007..0.011 rows=16 loops=85)
+                                      Buffers: shared hit=1225
+                                      ->  Nested Loop  (cost=0.56..17.80 rows=1 width=20) (actual time=0.005..0.007 rows=1 loops=85)
+                                            Buffers: shared hit=969
+                                            ->  Nested Loop  (cost=0.43..17.63 rows=1 width=22) (actual time=0.004..0.005 rows=2 loops=85)
+                                                  Buffers: shared hit=585
+                                                  ->  Seq Scan on sector sec  (cost=0.00..1.14 rows=1 width=2) (actual time=0.000..0.001 rows=1 loops=85)
+                                                        Filter: ((sector_name)::text = 'Deposit takers'::text)
+                                                        Rows Removed by Filter: 10
+                                                        Buffers: shared hit=85
+                                                  ->  Nested Loop  (cost=0.43..16.48 rows=1 width=24) (actual time=0.003..0.004 rows=2 loops=85)
+                                                        Buffers: shared hit=500
+                                                        ->  Index Scan using uq_country_name on country c  (cost=0.14..8.16 rows=1 width=16) (actual time=0.001..0.001 rows=1 loops=85)
+                                                              Index Cond: ((country_name)::text = (r.country_name)::text)
+                                                              Buffers: shared hit=170
+                                                        ->  Index Scan using uq_series_key on series s  (cost=0.29..8.31 rows=1 width=12) (actual time=0.002..0.003 rows=2 loops=85)
+                                                              Index Cond: ((country_id = c.country_id) AND (sector_id = sec.sector_id) AND (indicator_id = i.indicator_id))
+                                                              Buffers: shared hit=330
+                                            ->  Index Scan using frequency_pkey on frequency f  (cost=0.13..0.15 rows=1 width=2) (actual time=0.000..0.000 rows=0 loops=192)
+                                                  Index Cond: (freq_code = s.freq_code)
+                                                  Filter: ((freq_name)::text = 'Annual'::text)
+                                                  Rows Removed by Filter: 1
+                                                  Buffers: shared hit=384
+                                      ->  Index Only Scan using pk_series_observation on series_observation so  (cost=0.43..1.92 rows=57 width=12) (actual time=0.002..0.003 rows=16 loops=85)
+                                            Index Cond: (series_id = s.series_id)
+                                            Heap Fetches: 0
+                                            Buffers: shared hit=256
+                                ->  Index Scan using observation_pkey on observation o  (cost=0.43..0.48 rows=1 width=21) (actual time=0.001..0.001 rows=1 loops=1385)
+                                      Index Cond: (observation_id = so.observation_id)
+                                      Buffers: shared hit=5540
+                    ->  Seq Scan on unit u  (cost=0.00..1.05 rows=5 width=2) (actual time=0.000..0.000 rows=1 loops=85)
+                          Buffers: shared hit=85
+Settings: jit = 'off', work_mem = '64MB'
+Planning:
+  Buffers: shared hit=294
+Planning Time: 43.544 ms
+Execution Time: 13.340 ms

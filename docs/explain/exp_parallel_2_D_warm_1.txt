@@ -1,0 +1,119 @@
+Limit  (cost=133325.78..133328.11 rows=20 width=205) (actual time=3450.954..3472.782 rows=20 loops=1)
+  Buffers: shared hit=35708 read=32857
+  I/O Timings: shared read=102.256
+  ->  Gather Merge  (cost=133325.78..136228.65 rows=24880 width=205) (actual time=3450.951..3472.775 rows=20 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=35708 read=32857
+        I/O Timings: shared read=102.256
+        ->  Sort  (cost=132325.76..132356.86 rows=12440 width=205) (actual time=3445.239..3445.314 rows=16 loops=3)
+              Sort Key: ((abs((o.obs_value - st.mean_val)) / st.stddev_val)) DESC
+              Sort Method: top-N heapsort  Memory: 33kB
+              Buffers: shared hit=35708 read=32857
+              I/O Timings: shared read=102.256
+              Worker 0:  Sort Method: top-N heapsort  Memory: 33kB
+              Worker 1:  Sort Method: top-N heapsort  Memory: 33kB
+              ->  Hash Join  (cost=106771.11..131994.73 rows=12440 width=205) (actual time=2838.945..3443.045 rows=2533 loops=3)
+                    Hash Cond: (s.series_id = st.series_id)
+                    Join Filter: (abs((o.obs_value - st.mean_val)) > ('3'::numeric * st.stddev_val))
+                    Rows Removed by Join Filter: 435093
+                    Buffers: shared hit=35694 read=32857
+                    I/O Timings: shared read=102.256
+                    ->  Parallel Hash Join  (cost=24762.09..48204.07 rows=595753 width=117) (actual time=319.320..680.751 rows=476602 loops=3)
+                          Hash Cond: (so.observation_id = o.observation_id)
+                          Buffers: shared hit=7821 read=9952
+                          I/O Timings: shared read=31.457
+                          ->  Hash Join  (cost=2160.65..24038.78 rows=595753 width=112) (actual time=59.875..205.451 rows=476602 loops=3)
+                                Hash Cond: (so.series_id = s.series_id)
+                                Buffers: shared hit=3257 read=5289
+                                I/O Timings: shared read=19.185
+                                ->  Parallel Seq Scan on series_observation so  (cost=0.00..13686.53 rows=595753 width=12) (actual time=0.046..41.036 rows=476602 loops=3)
+                                      Buffers: shared hit=2440 read=5289
+                                      I/O Timings: shared read=19.185
+                                ->  Hash  (cost=1605.90..1605.90 rows=44380 width=100) (actual time=59.444..59.502 rows=44380 loops=3)
+                                      Buckets: 65536  Batches: 1  Memory Usage: 6053kB
+                                      Buffers: shared hit=811
+                                      ->  Hash Join  (cost=27.09..1605.90 rows=44380 width=100) (actual time=0.393..42.225 rows=44380 loops=3)
+                                            Hash Cond: (s.freq_code = f.freq_code)
+                                            Buffers: shared hit=811
+                                            ->  Hash Join  (cost=26.02..1323.76 rows=44380 width=94) (actual time=0.326..34.090 rows=44380 loops=3)
+                                                  Hash Cond: (i.unit_id = u.unit_id)
+                                                  Buffers: shared hit=778
+                                                  ->  Hash Join  (cost=24.91..1107.41 rows=44380 width=96) (actual time=0.280..27.222 rows=44380 loops=3)
+                                                        Hash Cond: (s.indicator_id = i.indicator_id)
+                                                        Buffers: shared hit=747
+                                                        ->  Hash Join  (cost=5.49..970.60 rows=44380 width=44) (actual time=0.098..18.701 rows=44380 loops=3)
+                                                              Hash Cond: (s.sector_id = sec.sector_id)
+                                                              Buffers: shared hit=726
+                                                              ->  Hash Join  (cost=4.24..807.96 rows=44380 width=24) (actual time=0.073..11.944 rows=44380 loops=3)
+                                                                    Hash Cond: (s.country_id = c.country_id)
+                                                                    Buffers: shared hit=723
+                                                                    ->  Seq Scan on series s  (cost=0.00..683.80 rows=44380 width=12) (actual time=0.008..3.501 rows=44380 loops=3)
+                                                                          Buffers: shared hit=720
+                                                                    ->  Hash  (cost=2.44..2.44 rows=144 width=16) (actual time=0.047..0.048 rows=144 loops=3)
+                                                                          Buckets: 1024  Batches: 1  Memory Usage: 15kB
+                                                                          Buffers: shared hit=3
+                                                                          ->  Seq Scan on country c  (cost=0.00..2.44 rows=144 width=16) (actual time=0.008..0.020 rows=144 loops=3)
+                                                                                Buffers: shared hit=3
+                                                              ->  Hash  (cost=1.11..1.11 rows=11 width=24) (actual time=0.012..0.013 rows=11 loops=3)
+                                                                    Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                                                    Buffers: shared hit=3
+                                                                    ->  Seq Scan on sector sec  (cost=0.00..1.11 rows=11 width=24) (actual time=0.007..0.008 rows=11 loops=3)
+                                                                          Buffers: shared hit=3
+                                                        ->  Hash  (cost=12.52..12.52 rows=552 width=56) (actual time=0.168..0.169 rows=552 loops=3)
+                                                              Buckets: 1024  Batches: 1  Memory Usage: 56kB
+                                                              Buffers: shared hit=21
+                                                              ->  Seq Scan on indicator i  (cost=0.00..12.52 rows=552 width=56) (actual time=0.004..0.057 rows=552 loops=3)
+                                                                    Buffers: shared hit=21
+                                                  ->  Hash  (cost=1.05..1.05 rows=5 width=2) (actual time=0.008..0.014 rows=5 loops=3)
+                                                        Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                                        Buffers: shared hit=3
+                                                        ->  Seq Scan on unit u  (cost=0.00..1.05 rows=5 width=2) (actual time=0.005..0.006 rows=5 loops=3)
+                                                              Buffers: shared hit=3
+                                            ->  Hash  (cost=1.03..1.03 rows=3 width=10) (actual time=0.019..0.020 rows=3 loops=3)
+                                                  Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                                  Buffers: shared hit=3
+                                                  ->  Seq Scan on frequency f  (cost=0.00..1.03 rows=3 width=10) (actual time=0.013..0.014 rows=3 loops=3)
+                                                        Buffers: shared hit=3
+                          ->  Parallel Hash  (cost=15154.53..15154.53 rows=595753 width=21) (actual time=254.295..254.296 rows=476602 loops=3)
+                                Buckets: 2097152  Batches: 1  Memory Usage: 95360kB
+                                Buffers: shared hit=4534 read=4663
+                                I/O Timings: shared read=12.272
+                                ->  Parallel Seq Scan on observation o  (cost=0.00..15154.53 rows=595753 width=21) (actual time=0.050..50.111 rows=476602 loops=3)
+                                      Buffers: shared hit=4534 read=4663
+                                      I/O Timings: shared read=12.272
+                    ->  Hash  (cost=81974.27..81974.27 rows=2780 width=68) (actual time=2519.180..2519.189 rows=28291 loops=3)
+                          Buckets: 32768 (originally 4096)  Batches: 1 (originally 1)  Memory Usage: 2073kB
+                          Buffers: shared hit=27873 read=22905
+                          I/O Timings: shared read=70.799
+                          ->  Subquery Scan on st  (cost=81446.05..81974.27 rows=2780 width=68) (actual time=2439.889..2511.085 rows=28291 loops=3)
+                                Buffers: shared hit=27873 read=22905
+                                I/O Timings: shared read=70.799
+                                ->  HashAggregate  (cost=81446.05..81946.47 rows=2780 width=68) (actual time=2439.887..2507.966 rows=28291 loops=3)
+                                      Group Key: so_1.series_id
+                                      Filter: ((count(*) >= 12) AND (stddev_samp(o_1.obs_value) > '0'::numeric))
+                                      Batches: 1  Memory Usage: 42513kB
+                                      Rows Removed by Filter: 16089
+                                      Buffers: shared hit=27873 read=22905
+                                      I/O Timings: shared read=70.799
+                                      Worker 0:  Batches: 1  Memory Usage: 42513kB
+                                      Worker 1:  Batches: 1  Memory Usage: 42513kB
+                                      ->  Hash Join  (cost=41367.66..67147.98 rows=1429807 width=13) (actual time=785.784..1717.923 rows=1429807 loops=3)
+                                            Hash Cond: (so_1.observation_id = o_1.observation_id)
+                                            Buffers: shared hit=27873 read=22905
+                                            I/O Timings: shared read=70.799
+                                            ->  Seq Scan on series_observation so_1  (cost=0.00..22027.07 rows=1429807 width=12) (actual time=0.017..145.475 rows=1429807 loops=3)
+                                                  Buffers: shared hit=12387 read=10800
+                                                  I/O Timings: shared read=40.357
+                                            ->  Hash  (cost=23495.07..23495.07 rows=1429807 width=17) (actual time=778.275..778.276 rows=1429807 loops=3)
+                                                  Buckets: 2097152  Batches: 1  Memory Usage: 91369kB
+                                                  Buffers: shared hit=15486 read=12105
+                                                  I/O Timings: shared read=30.441
+                                                  ->  Seq Scan on observation o_1  (cost=0.00..23495.07 rows=1429807 width=17) (actual time=0.032..153.442 rows=1429807 loops=3)
+                                                        Buffers: shared hit=15486 read=12105
+                                                        I/O Timings: shared read=30.441
+Settings: jit = 'off', work_mem = '64MB'
+Planning:
+  Buffers: shared hit=94
+Planning Time: 11.519 ms
+Execution Time: 3477.606 ms

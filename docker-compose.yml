@@ -14,6 +14,7 @@ services:
       interval: 3s
       timeout: 5s
       retries: 10
+    shm_size: 1gb
 
   # JupyterLab с Python-окружением для этапов 6-7 (как на практиках).
   # К БД подключается по имени сервиса db (внутри сети compose).

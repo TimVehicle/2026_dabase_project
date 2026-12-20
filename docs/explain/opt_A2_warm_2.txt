@@ -1,0 +1,82 @@
+Limit  (cost=211.00..211.00 rows=1 width=318) (actual time=9.066..9.073 rows=5 loops=1)
+  Buffers: shared hit=23817
+  CTE roa
+    ->  Subquery Scan on pair  (cost=190.07..196.50 rows=233 width=82) (actual time=7.364..8.319 rows=1785 loops=1)
+          Buffers: shared hit=23817
+          ->  HashAggregate  (cost=190.07..192.42 rows=233 width=114) (actual time=7.360..7.608 rows=1785 loops=1)
+                Group Key: c.country_name, o.period_start
+                Filter: ((max(o.obs_value) FILTER (WHERE ((i.indicator_name)::text = 'Annualized net income after taxes, Domestic currency'::text)) IS NOT NULL) AND (max(o.obs_value) FILTER (WHERE ((i.indicator_name)::text = 'Average total assets, Domestic currency'::text)) IS NOT NULL))
+                Batches: 1  Memory Usage: 625kB
+                Rows Removed by Filter: 75
+                Buffers: shared hit=23817
+                ->  Nested Loop  (cost=5.32..185.37 rows=235 width=79) (actual time=0.045..6.336 rows=5445 loops=1)
+                      Buffers: shared hit=23817
+                      ->  Nested Loop  (cost=4.89..72.17 rows=235 width=74) (actual time=0.040..1.889 rows=5445 loops=1)
+                            Buffers: shared hit=2037
+                            ->  Nested Loop  (cost=4.46..54.73 rows=7 width=70) (actual time=0.035..0.606 rows=349 loops=1)
+                                  Buffers: shared hit=989
+                                  ->  Nested Loop  (cost=4.32..53.59 rows=7 width=58) (actual time=0.033..0.402 rows=349 loops=1)
+                                        Buffers: shared hit=291
+                                        ->  Seq Scan on frequency f  (cost=0.00..1.04 rows=1 width=2) (actual time=0.003..0.004 rows=1 loops=1)
+                                              Filter: ((freq_name)::text = 'Annual'::text)
+                                              Rows Removed by Filter: 2
+                                              Buffers: shared hit=1
+                                        ->  Nested Loop  (cost=4.32..52.49 rows=6 width=60) (actual time=0.028..0.370 rows=349 loops=1)
+                                              Buffers: shared hit=290
+                                              ->  Seq Scan on sector sec  (cost=0.00..1.14 rows=1 width=2) (actual time=0.002..0.003 rows=1 loops=1)
+                                                    Filter: ((sector_name)::text = 'Deposit takers'::text)
+                                                    Rows Removed by Filter: 10
+                                                    Buffers: shared hit=1
+                                              ->  Nested Loop  (cost=4.32..51.30 rows=6 width=62) (actual time=0.026..0.342 rows=349 loops=1)
+                                                    Buffers: shared hit=289
+                                                    ->  Nested Loop  (cost=0.00..15.83 rows=3 width=54) (actual time=0.006..0.042 rows=3 loops=1)
+                                                          Join Filter: (i.unit_id = u.unit_id)
+                                                          Buffers: shared hit=8
+                                                          ->  Seq Scan on indicator i  (cost=0.00..14.59 rows=3 width=56) (actual time=0.003..0.036 rows=3 loops=1)
+                                                                Filter: ((indicator_name)::text = ANY ('{"Annualized net income after taxes, Domestic currency","Average total assets, Domestic currency","Gross loans, Assets, Domestic currency"}'::text[]))
+                                                                Rows Removed by Filter: 549
+                                                                Buffers: shared hit=7
+                                                          ->  Materialize  (cost=0.00..1.07 rows=5 width=2) (actual time=0.001..0.001 rows=1 loops=3)
+                                                                Buffers: shared hit=1
+                                                                ->  Seq Scan on unit u  (cost=0.00..1.05 rows=5 width=2) (actual time=0.001..0.001 rows=1 loops=1)
+                                                                      Buffers: shared hit=1
+                                                    ->  Bitmap Heap Scan on series s  (cost=4.32..11.80 rows=2 width=12) (actual time=0.017..0.088 rows=116 loops=3)
+                                                          Recheck Cond: ((indicator_id = i.indicator_id) AND (sector_id = sec.sector_id) AND (freq_code = f.freq_code))
+                                                          Heap Blocks: exact=275
+                                                          Buffers: shared hit=281
+                                                          ->  Bitmap Index Scan on idx_series_ind_sec_freq  (cost=0.00..4.32 rows=2 width=0) (actual time=0.009..0.009 rows=116 loops=3)
+                                                                Index Cond: ((indicator_id = i.indicator_id) AND (sector_id = sec.sector_id) AND (freq_code = f.freq_code))
+                                                                Buffers: shared hit=6
+                                  ->  Index Scan using country_pkey on country c  (cost=0.14..0.16 rows=1 width=16) (actual time=0.000..0.000 rows=1 loops=349)
+                                        Index Cond: (country_id = s.country_id)
+                                        Buffers: shared hit=698
+                            ->  Index Only Scan using pk_series_observation on series_observation so  (cost=0.43..1.92 rows=57 width=12) (actual time=0.002..0.003 rows=16 loops=349)
+                                  Index Cond: (series_id = s.series_id)
+                                  Heap Fetches: 0
+                                  Buffers: shared hit=1048
+                      ->  Index Scan using observation_pkey on observation o  (cost=0.43..0.48 rows=1 width=21) (actual time=0.001..0.001 rows=1 loops=5445)
+                            Index Cond: (observation_id = so.observation_id)
+                            Buffers: shared hit=21780
+  ->  Sort  (cost=14.50..14.50 rows=1 width=318) (actual time=9.065..9.066 rows=5 loops=1)
+        Sort Key: r.roa_pct DESC NULLS LAST
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=23817
+        ->  Hash Join  (cost=9.19..14.49 rows=1 width=318) (actual time=8.859..9.039 rows=85 loops=1)
+              Hash Cond: (r.period_start = (max(roa.period_start)))
+              Buffers: shared hit=23817
+              ->  CTE Scan on roa r  (cost=0.00..4.66 rows=233 width=286) (actual time=7.367..7.447 rows=1785 loops=1)
+                    Buffers: shared hit=23817
+              ->  Hash  (cost=9.18..9.18 rows=1 width=4) (actual time=1.476..1.477 rows=1 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                    ->  Aggregate  (cost=9.16..9.17 rows=1 width=4) (actual time=1.475..1.475 rows=1 loops=1)
+                          ->  HashAggregate  (cost=5.82..8.32 rows=67 width=4) (actual time=1.470..1.472 rows=21 loops=1)
+                                Group Key: roa.period_start
+                                Filter: (count(*) >= 20)
+                                Batches: 1  Memory Usage: 40kB
+                                Rows Removed by Filter: 4
+                                ->  CTE Scan on roa  (cost=0.00..4.66 rows=233 width=4) (actual time=0.000..1.316 rows=1785 loops=1)
+Settings: jit = 'off', work_mem = '64MB'
+Planning:
+  Buffers: shared hit=85
+Planning Time: 1.807 ms
+Execution Time: 9.146 ms

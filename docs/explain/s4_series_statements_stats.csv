@@ -1,0 +1,4 @@
+query_id,calls,mean_ms,min_ms,max_ms,shared_blks_hit,shared_blks_read,temp_blks_read,temp_blks_written
+qA,3,70.6,67.9,72.5,71646,14,0,0
+qC,3,7.5,7.1,8.2,24346,2,0,0
+qE,3,233.6,227.2,238.2,1009825,8,0,0
