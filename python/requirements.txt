@@ -1,0 +1,9 @@
+psycopg[binary,pool]>=3.2
+sqlalchemy>=2.0
+pandas
+numpy
+pyarrow
+matplotlib
+tabulate
+jupyterlab
+ipykernel

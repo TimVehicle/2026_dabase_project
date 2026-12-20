@@ -26,7 +26,7 @@ if [[ "${1:-}" == "--reset" ]]; then
 fi
 
 echo "=== 1. Запускаем Docker ==="
-"${COMPOSE[@]}" up -d
+"${COMPOSE[@]}" up -d db
 
 echo "=== 2. Ждём готовности БД ==="
 # -h 127.0.0.1: при первом старте образ временно поднимает сервер только на сокете,
@@ -57,5 +57,9 @@ for file in "${SQL_FILES[@]}"; do
     exit 1
   fi
 done
+
+echo "=== 4. Запускаем Jupyter ==="
+"${COMPOSE[@]}" up -d --build jupyter
+echo "   Jupyter: http://localhost:8888 (пароль: student)"
 
 echo "=== Готово! ==="

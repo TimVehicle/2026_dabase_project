@@ -3,9 +3,9 @@ services:
     image: postgres:15
     container_name: dbase_project_db
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: project_db
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-project_db}
     ports:
       - "5432:5432"
     command: postgres -c shared_preload_libraries=pg_stat_statements
@@ -14,3 +14,31 @@ services:
       interval: 3s
       timeout: 5s
       retries: 10
+
+  # JupyterLab с Python-окружением для этапов 6-7 (как на практиках).
+  # К БД подключается по имени сервиса db (внутри сети compose).
+  jupyter:
+    build:
+      context: .
+      dockerfile: docker/jupyter/Dockerfile
+    container_name: dbase_project_jupyter
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8888:8888"
+    environment:
+      JUPYTER_PASSWORD: ${JUPYTER_PASSWORD:-student}
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: ${POSTGRES_DB:-project_db}
+      DB_USER: ${POSTGRES_USER:-postgres}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      # пароли ролей из roles.sql (учебные)
+      FSI_ANALYST_PASSWORD: ${FSI_ANALYST_PASSWORD:-analyst_secure_pass}
+      FSI_SUPERVISOR_PASSWORD: ${FSI_SUPERVISOR_PASSWORD:-supervisor_secure_pass}
+      FSI_LOADER_PASSWORD: ${FSI_LOADER_PASSWORD:-loader_secure_pass}
+      FSI_DBA_PASSWORD: ${FSI_DBA_PASSWORD:-dba_secure_pass}
+    volumes:
+      # весь репозиторий виден в Jupyter как /home/student/work
+      - .:/home/student/work
