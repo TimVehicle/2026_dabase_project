@@ -1,0 +1,23 @@
+operation,elapsed_ms
+Удаление вторичных индексов (before),14.199103985447437
+VACUUM ANALYZE (before),493.2201339979656
+DROP previous period index,2.093229995807633
+CREATE idx_observation_period,407.55557699594647
+DROP previous observation_id index,0.8790050051175058
+CREATE idx_so_observation,355.8845410007052
+DROP B-tree period,14.263559016399086
+DROP previous BRIN period,0.43681199895218015
+CREATE BRIN period,107.71929699694738
+DROP BRIN period,2.798507979605347
+Restore B-tree period,538.2355610199738
+DROP previous idx_series_indicator,1.0971759911626577
+CREATE idx_series_indicator,26.8191079958342
+DROP idx_series_indicator,10.843976022442803
+DROP previous covering series index,0.3483300097286701
+CREATE idx_series_ind_sec_freq,26.672814012272283
+DROP previous observation covering index,0.7187880109995604
+CREATE idx_observation_cover,388.7324339884799
+Удаление индексов s1–s3,8.786210004473105
+Удаление индекса s4,0.37593598244711757
+Удаление индекса s6,3.464501991402358
+VACUUM ANALYZE (after),492.4353759852238

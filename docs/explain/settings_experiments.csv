@@ -1,0 +1,9 @@
+planning_time_ms,execution_time_ms,shared_hit,shared_read,temp_read,temp_written,workers_launched,query,stage,run_type,run_no
+7.208,2630.157,10412,0,33474,0,2,D,exp_workmem_4m,warm,1
+8.159,2908.975,10924,0,33278,0,2,D,exp_workmem_4m,warm,2
+7.336,2602.243,35377,0,0,0,2,D,exp_workmem_64m,warm,1
+10.858,3183.389,36437,0,0,0,2,D,exp_workmem_64m,warm,2
+12.847,3652.256,13518,0,0,0,0,D,exp_parallel_0,warm,1
+7.515,4259.596,13774,0,0,0,0,D,exp_parallel_0,warm,2
+11.519,3477.606,35708,0,0,0,2,D,exp_parallel_2,warm,1
+11.957,2962.522,46543,0,0,0,2,D,exp_parallel_2,warm,2

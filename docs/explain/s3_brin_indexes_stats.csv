@@ -1,0 +1,22 @@
+table_name,index_name,idx_scan,idx_tup_read,idx_tup_fetch,size,size_bytes
+country,country_pkey,0,0,0,16 kB,16384
+country,uq_country_iso3,0,0,0,16 kB,16384
+country,uq_country_name,0,0,0,16 kB,16384
+dataset_meta,dataset_meta_pkey,0,0,0,16 kB,16384
+dataset_meta,uq_dataset_meta_source,0,0,0,16 kB,16384
+frequency,frequency_pkey,6,6,0,16 kB,16384
+frequency,uq_frequency_name,0,0,0,16 kB,16384
+indicator,indicator_pkey,0,0,0,32 kB,32768
+indicator,uq_indicator_code,0,0,0,40 kB,40960
+indicator,uq_indicator_name,0,0,0,72 kB,73728
+observation,idx_observation_period_brin,0,0,0,24 kB,24576
+observation,observation_pkey,12,12,6,31 MB,32137216
+sector,sector_pkey,6,6,0,16 kB,16384
+sector,uq_sector_code,0,0,0,16 kB,16384
+sector,uq_sector_name,0,0,0,16 kB,16384
+series,series_pkey,12,12,0,992 kB,1015808
+series,uq_series_key,0,0,0,1416 kB,1449984
+series_observation,idx_so_observation,12,12,6,31 MB,32137216
+series_observation,pk_series_observation,12,12,6,43 MB,45121536
+unit,unit_pkey,0,0,0,16 kB,16384
+unit,uq_unit_name,0,0,0,16 kB,16384

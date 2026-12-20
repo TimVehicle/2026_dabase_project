@@ -1,0 +1,25 @@
+tablename,indexname,indexdef
+country,country_pkey,CREATE UNIQUE INDEX country_pkey ON public.country USING btree (country_id)
+country,uq_country_iso3,CREATE UNIQUE INDEX uq_country_iso3 ON public.country USING btree (iso3_code)
+country,uq_country_name,CREATE UNIQUE INDEX uq_country_name ON public.country USING btree (country_name)
+dataset_meta,dataset_meta_pkey,CREATE UNIQUE INDEX dataset_meta_pkey ON public.dataset_meta USING btree (dataset_id)
+dataset_meta,uq_dataset_meta_source,"CREATE UNIQUE INDEX uq_dataset_meta_source ON public.dataset_meta USING btree (source_file, publication_date)"
+frequency,frequency_pkey,CREATE UNIQUE INDEX frequency_pkey ON public.frequency USING btree (freq_code)
+frequency,uq_frequency_name,CREATE UNIQUE INDEX uq_frequency_name ON public.frequency USING btree (freq_name)
+indicator,idx_indicator_unit,CREATE INDEX idx_indicator_unit ON public.indicator USING btree (unit_id)
+indicator,indicator_pkey,CREATE UNIQUE INDEX indicator_pkey ON public.indicator USING btree (indicator_id)
+indicator,uq_indicator_code,CREATE UNIQUE INDEX uq_indicator_code ON public.indicator USING btree (indicator_code)
+indicator,uq_indicator_name,CREATE UNIQUE INDEX uq_indicator_name ON public.indicator USING btree (indicator_name)
+observation,idx_observation_period,CREATE INDEX idx_observation_period ON public.observation USING btree (period_start)
+observation,observation_pkey,CREATE UNIQUE INDEX observation_pkey ON public.observation USING btree (observation_id)
+sector,sector_pkey,CREATE UNIQUE INDEX sector_pkey ON public.sector USING btree (sector_id)
+sector,uq_sector_code,CREATE UNIQUE INDEX uq_sector_code ON public.sector USING btree (sector_code)
+sector,uq_sector_name,CREATE UNIQUE INDEX uq_sector_name ON public.sector USING btree (sector_name)
+series,idx_series_indicator,"CREATE INDEX idx_series_indicator ON public.series USING btree (indicator_id, country_id)"
+series,idx_series_sector,CREATE INDEX idx_series_sector ON public.series USING btree (sector_id)
+series,series_pkey,CREATE UNIQUE INDEX series_pkey ON public.series USING btree (series_id)
+series,uq_series_key,"CREATE UNIQUE INDEX uq_series_key ON public.series USING btree (country_id, sector_id, indicator_id, freq_code)"
+series_observation,idx_so_observation,CREATE INDEX idx_so_observation ON public.series_observation USING btree (observation_id)
+series_observation,pk_series_observation,"CREATE UNIQUE INDEX pk_series_observation ON public.series_observation USING btree (series_id, observation_id)"
+unit,unit_pkey,CREATE UNIQUE INDEX unit_pkey ON public.unit USING btree (unit_id)
+unit,uq_unit_name,CREATE UNIQUE INDEX uq_unit_name ON public.unit USING btree (unit_name)

@@ -1,2 +1,8 @@
-FSIBSISMS_obs_per_row.csv
-FSIBSISMS_timeseries_per_row.csv
+.env
+__pycache__/
+.ipynb_checkpoints/
+python/output/
+# большие исходные данные не коммитим, словарь кодов и контрольные суммы - да
+data/*.csv
+!data/codes_dictionary.csv
+.vscode

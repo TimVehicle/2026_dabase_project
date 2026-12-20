@@ -1,0 +1,7 @@
+table_name,seq_scan,seq_tup_read,idx_scan,idx_tup_fetch,n_live_tup
+country,25,3600,406,340,0
+indicator,13,7176,436,352,0
+observation,48,34315368,110077,110040,0
+sector,377,4147,58,0,0
+series,37,1642060,490,768,0
+series_observation,36,28596140,3454,50,0

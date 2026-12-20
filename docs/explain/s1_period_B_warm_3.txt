@@ -1,0 +1,73 @@
+Sort  (cost=113945.12..113945.20 rows=33 width=62) (actual time=1157.093..1157.107 rows=32 loops=1)
+  Sort Key: (count(*)) DESC
+  Sort Method: quicksort  Memory: 28kB
+  Buffers: shared hit=11227 read=6201
+  I/O Timings: shared read=9.517
+  InitPlan 2 (returns $1)
+    ->  Result  (cost=0.45..0.46 rows=1 width=8) (actual time=0.059..0.062 rows=1 loops=1)
+          Buffers: shared hit=4
+          InitPlan 1 (returns $0)
+            ->  Limit  (cost=0.43..0.45 rows=1 width=4) (actual time=0.052..0.054 rows=1 loops=1)
+                  Buffers: shared hit=4
+                  ->  Index Only Scan Backward using idx_observation_period on observation  (cost=0.43..29922.05 rows=1429807 width=4) (actual time=0.051..0.052 rows=1 loops=1)
+                        Index Cond: (period_start IS NOT NULL)
+                        Heap Fetches: 0
+                        Buffers: shared hit=4
+  ->  GroupAggregate  (cost=104411.45..113943.82 rows=33 width=62) (actual time=1061.141..1157.060 rows=32 loops=1)
+        Group Key: sec.sector_name, f.freq_name
+        Buffers: shared hit=11227 read=6201
+        I/O Timings: shared read=9.517
+        ->  Sort  (cost=104411.45..105602.96 rows=476602 width=40) (actual time=1051.569..1071.480 rows=496125 loops=1)
+              Sort Key: sec.sector_name, f.freq_name
+              Sort Method: quicksort  Memory: 51719kB
+              Buffers: shared hit=11227 read=6201
+              I/O Timings: shared read=9.517
+              ->  Hash Join  (cost=27679.01..59462.10 rows=476602 width=40) (actual time=138.795..911.331 rows=496125 loops=1)
+                    Hash Cond: (s.freq_code = f.freq_code)
+                    Buffers: shared hit=11227 read=6201
+                    I/O Timings: shared read=9.517
+                    ->  Hash Join  (cost=27677.94..56442.56 rows=476602 width=34) (actual time=138.771..849.169 rows=496125 loops=1)
+                          Hash Cond: (s.sector_id = sec.sector_id)
+                          Buffers: shared hit=11226 read=6201
+                          I/O Timings: shared read=9.517
+                          ->  Hash Join  (cost=27676.69..54708.22 rows=476602 width=14) (actual time=138.755..796.436 rows=496125 loops=1)
+                                Hash Cond: (so.series_id = s.series_id)
+                                Buffers: shared hit=11225 read=6201
+                                I/O Timings: shared read=9.517
+                                ->  Hash Join  (cost=26438.14..52218.47 rows=476602 width=8) (actual time=132.230..720.062 rows=496125 loops=1)
+                                      Hash Cond: (so.observation_id = o.observation_id)
+                                      Buffers: shared hit=10985 read=6201
+                                      I/O Timings: shared read=9.517
+                                      ->  Seq Scan on series_observation so  (cost=0.00..22027.07 rows=1429807 width=12) (actual time=0.058..81.454 rows=1429807 loops=1)
+                                            Buffers: shared hit=1528 read=6201
+                                            I/O Timings: shared read=9.517
+                                      ->  Hash  (cost=20480.62..20480.62 rows=476602 width=12) (actual time=131.938..131.941 rows=496125 loops=1)
+                                            Buckets: 524288  Batches: 1  Memory Usage: 27352kB
+                                            Buffers: shared hit=9457
+                                            ->  Bitmap Heap Scan on observation o  (cost=5326.09..20480.62 rows=476602 width=12) (actual time=9.023..51.697 rows=496125 loops=1)
+                                                  Recheck Cond: (period_start >= $1)
+                                                  Heap Blocks: exact=9030
+                                                  Buffers: shared hit=9457
+                                                  ->  Bitmap Index Scan on idx_observation_period  (cost=0.00..5206.94 rows=476602 width=0) (actual time=7.950..7.950 rows=496125 loops=1)
+                                                        Index Cond: (period_start >= $1)
+                                                        Buffers: shared hit=427
+                                ->  Hash  (cost=683.80..683.80 rows=44380 width=10) (actual time=6.473..6.474 rows=44380 loops=1)
+                                      Buckets: 65536  Batches: 1  Memory Usage: 2419kB
+                                      Buffers: shared hit=240
+                                      ->  Seq Scan on series s  (cost=0.00..683.80 rows=44380 width=10) (actual time=0.004..2.712 rows=44380 loops=1)
+                                            Buffers: shared hit=240
+                          ->  Hash  (cost=1.11..1.11 rows=11 width=24) (actual time=0.011..0.012 rows=11 loops=1)
+                                Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                Buffers: shared hit=1
+                                ->  Seq Scan on sector sec  (cost=0.00..1.11 rows=11 width=24) (actual time=0.003..0.006 rows=11 loops=1)
+                                      Buffers: shared hit=1
+                    ->  Hash  (cost=1.03..1.03 rows=3 width=10) (actual time=0.015..0.015 rows=3 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                          Buffers: shared hit=1
+                          ->  Seq Scan on frequency f  (cost=0.00..1.03 rows=3 width=10) (actual time=0.008..0.010 rows=3 loops=1)
+                                Buffers: shared hit=1
+Settings: jit = 'off', work_mem = '64MB'
+Planning:
+  Buffers: shared hit=56
+Planning Time: 1.195 ms
+Execution Time: 1158.863 ms

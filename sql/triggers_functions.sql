@@ -16,37 +16,36 @@ DECLARE
     v_total_loans NUMERIC;
     v_risk_ratio NUMERIC;
 BEGIN
-    -- Получаем объем проблемных кредитов (Non-performing loans)
+    -- Объем проблемных кредитов за год (годовой ряд, период - первый день года)
     SELECT o.obs_value INTO v_npl_value
-    FROM observation o
-    JOIN series_observation so ON so.observation_id = o.observation_id
-    JOIN series s ON s.series_id = so.series_id
-    JOIN indicator i ON s.indicator_id = i.indicator_id
-    WHERE s.country_id = p_country_id 
+    FROM series s
+    JOIN indicator i ON i.indicator_id = s.indicator_id
+    JOIN series_observation so ON so.series_id = s.series_id
+    JOIN observation o ON o.observation_id = so.observation_id
+    WHERE s.country_id = p_country_id
       AND s.sector_id = p_sector_id
-      AND EXTRACT(YEAR FROM o.period_start) = p_year
-      AND i.indicator_name ILIKE '%Non-performing loans%';
+      AND s.freq_code = 'A'
+      AND i.indicator_name = 'Nonperforming loans, Domestic currency'
+      AND o.period_start = make_date(p_year, 1, 1);
 
-    -- Получаем объем общих кредитов (Total loans)
+    -- Объем выданных кредитов (Gross loans) за тот же период
     SELECT o.obs_value INTO v_total_loans
-    FROM observation o
-    JOIN series_observation so ON so.observation_id = o.observation_id
-    JOIN series s ON s.series_id = so.series_id
-    JOIN indicator i ON s.indicator_id = i.indicator_id
-    WHERE s.country_id = p_country_id 
+    FROM series s
+    JOIN indicator i ON i.indicator_id = s.indicator_id
+    JOIN series_observation so ON so.series_id = s.series_id
+    JOIN observation o ON o.observation_id = so.observation_id
+    WHERE s.country_id = p_country_id
       AND s.sector_id = p_sector_id
-      AND EXTRACT(YEAR FROM o.period_start) = p_year
-      AND i.indicator_name ILIKE '%Total loans%';
+      AND s.freq_code = 'A'
+      AND i.indicator_name = 'Gross loans, Assets, Domestic currency'
+      AND o.period_start = make_date(p_year, 1, 1);
 
-    -- Если данных нет, возвращаем UNKNOWN
     IF v_npl_value IS NULL OR v_total_loans IS NULL OR v_total_loans = 0 THEN
         RETURN 'UNKNOWN';
     END IF;
 
-    -- Расчет соотношения (аналог "долг к выручке")
     v_risk_ratio := (v_npl_value / v_total_loans) * 100;
 
-    -- Определение уровня риска
     IF v_risk_ratio > 10.0 THEN
         RETURN 'HIGH';
     ELSIF v_risk_ratio > 5.0 THEN
@@ -68,24 +67,24 @@ LANGUAGE plpgsql
 AS $$
 DECLARE
     v_indicator_name VARCHAR;
+    v_unit_name      VARCHAR;
     v_value          NUMERIC;
 BEGIN
-    SELECT i.indicator_name INTO v_indicator_name
-    FROM indicator i
-    JOIN series s ON i.indicator_id = s.indicator_id
+    SELECT i.indicator_name, u.unit_name INTO v_indicator_name, v_unit_name
+    FROM series s
+    JOIN indicator i ON i.indicator_id = s.indicator_id
+    JOIN unit u ON u.unit_id = i.unit_id
     WHERE s.series_id = NEW.series_id;
 
     SELECT o.obs_value INTO v_value
     FROM observation o
     WHERE o.observation_id = NEW.observation_id;
 
-    -- Бизнес-правило: процентный показатель-отношение не может быть < 0 или > 100.
-    -- Это отсекает аномалии типа "1.9e8", упомянутые в замечаниях к T0.
-    IF v_indicator_name ILIKE '%Percent%' AND v_indicator_name ILIKE '%Ratio%' THEN
-        IF v_value < 0 OR v_value > 100 THEN
-            RAISE EXCEPTION 'Ошибка бизнес-правила (Data Quality): Значение процентного показателя (%%) должно быть в диапазоне 0-100. Получено: %. Показатель: %',
-                v_value, v_indicator_name;
-        END IF;
+    -- Бизнес-правило: показатель в процентах (единица Percent) должен быть в диапазоне 0-100.
+    -- Отсекает аномалии типа "1.9e8" в процентных показателях источника.
+    IF v_unit_name = 'Percent' AND (v_value < 0 OR v_value > 100) THEN
+        RAISE EXCEPTION 'Ошибка бизнес-правила (Data Quality): значение процентного показателя должно быть в диапазоне 0-100. Получено: %. Показатель: %',
+            v_value, v_indicator_name;
     END IF;
 
     RETURN NEW;
@@ -199,9 +198,3 @@ WHERE schemaname IN ('public', 'audit')
 ORDER BY pg_total_relation_size(relid) DESC;
 
 --Пояснение: Использует pg_stat_user_tables и функции размера. Критически важен для таблицы observation. Хотя fsi_loader не может делать UPDATE/DELETE в observation (согласно матрице доступа), мертвые строки могут накапливаться при сбоях или административных операциях fsi_dba. Высокий процент "мертвых строк" указывает на необходимость запуска VACUUM. Также помогает планировать дисковую квоту для долгосрочного хранения данных с 1995 по 2100 год
-
-
-
-
-
-
