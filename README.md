@@ -13,7 +13,8 @@
 | 3. Аналитические запросы, MATERIALIZED VIEW | [queries.sql](sql/queries.sql) | готово |
 | 4. Функции, триггеры, аудит | [triggers_functions.sql](sql/triggers_functions.sql) | готово |
 | 5. Роли и права | [roles.sql](sql/roles.sql) | готово |
-| 6–7. Python, EXPLAIN ANALYZE, `seed.sql`, `report.pdf` | — | не начато |
+| 6. Python | папка notebooks, [db_access.py](python\db_access.py) | в работе |
+| 7. EXPLAIN ANALYZE | — | в работе |
 
 ## Структура
 
